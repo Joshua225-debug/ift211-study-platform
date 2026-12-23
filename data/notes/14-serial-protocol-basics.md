@@ -340,7 +340,7 @@ F=\frac{19200}{11}\approx1745.45\text{ frames/s}
 **Step 3:** Find the payload rate.
 
 \[
-R\_{\text{payload}}=1745.45\times8
+R_{\text{payload}}=1745.45\times8
 \approx13963.6\text{ bit/s}
 \]
 
@@ -535,7 +535,7 @@ t=\frac{N}{R_b}
 \]
 
 \[
-R\_{\text{payload}}
+R_{\text{payload}}
 =
 \text{Frames per second}\times\text{Payload bits per frame}
 \]
@@ -837,7 +837,7 @@ F=\frac{38400}{12}=3200\text{ frames/s}
 Each frame carries eight data bits.
 
 \[
-R\_{\text{payload}}=3200\times8
+R_{\text{payload}}=3200\times8
 =25600\text{ bit/s}
 \]
 

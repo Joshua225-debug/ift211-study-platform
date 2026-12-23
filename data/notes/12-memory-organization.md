@@ -1,469 +1,1208 @@
 ## Introduction and Programmable Logic Devices (Mano 7.1) {#t12-intro-pld}
 
-> [!source] **Mano & Ciletti, Section 7.1** · book p. 299 · PDF p. 317.
+**Topic 12: Memory Units and Programmable Logic Devices**
 
+> [!note] **Scope and sources**
+>
+> This document expands the supplied Topic 12 notes using Mano & Ciletti, Digital Design, Sections 7.1–7.3 and 7.5, together with the memory-address-decoding material and the past-question references supplied with the notes. No dedicated lecturer slides for this topic were identified in the supplied material. The textbook provides the main technical foundation; additional explanations are included where they help clarify the concepts and calculations.
 
-> [!def] **Memory unit:** a device to which binary information is **transferred for storage** and from which it is **retrieved when needed** for processing. It is a **collection of cells** that can store a large quantity of binary information.
+### What is a memory unit?
 
-- During processing, information is moved from memory into selected **registers** in the processing unit; intermediate and final results go **back to memory**. Data from input devices is stored in memory; data for output devices is taken from memory.
+> [!def] **Memory unit:** an organised collection of storage locations, together with the circuits needed to transfer binary information into storage and retrieve it when required.
 
-### Two types of memory
+**A computer uses memory to hold:**
 
-| RAM – random-access memory | ROM – read-only memory |
+- Instructions that tell the processor what operations to perform.
+- Input data waiting to be processed.
+- Intermediate results produced during processing.
+- Final results that may later be sent to an output device or stored permanently.
+
+During processing, information is transferred from memory into selected registers in the processor. The processor operates on the information and may return intermediate or final results to memory.
+
+**Simple explanation:** memory is the computer's storage area. The processor takes information from memory, works on it, and can put the result back.
+
+### Memory read and write
+
+> [!def] **Memory write:** storing a new word in a selected memory location.
+
+> [!def] **Memory read:** retrieving the word already stored at a selected location.
+
+A write changes the contents of the selected location. A normal read retrieves the stored information without changing it.
+
+### Two broad memory categories
+
+| RAM | ROM |
 |---|---|
-| stores **new** information for later use | information is **already stored** inside |
-| can **write and read** | can **only read** – the information cannot be altered by writing |
+| In the basic computer-memory model, supports reading and writing. | In the basic model, stores information intended to be read rather than routinely rewritten. |
+| Used for data and instructions that may change during operation. | Commonly used for firmware and other information that must remain available without normal power. |
+| Ordinary main-memory RAM is volatile. | ROM technologies are non-volatile. |
+| Examples include SRAM and DRAM. | Examples include mask ROM, PROM, EPROM, EEPROM and flash. |
 
-> [!def] **Memory write:** storing new information into memory. **Memory read:** transferring stored information out of memory.
+> [!note] Important distinction: “random access” describes the ability to access locations directly with broadly similar access time. It does not, by itself, mean “volatile.” RAM is commonly volatile in computer systems, but the terms describe different properties.
 
 ### Programmable logic devices (PLDs)
 
-> [!def] **Programmable logic device (PLD):** an integrated circuit with internal logic gates connected through electronic paths that behave like **fuses**. Initially all fuses are intact; **programming** the device means **blowing** the fuses along paths that must be removed to get the desired logic function.
+> [!def] **Programmable logic device (PLD):** an integrated circuit whose internal logic connections or logic configuration can be programmed so that the device implements a required digital function.
 
-- **ROM is a PLD.** Others are the **PLA** (programmable logic array), **PAL** (programmable array logic) and **FPGA** (field-programmable gate array).
-- "Programming" here is a **hardware procedure** that decides which bits are inserted into the device's hardware configuration.
-- CMOS FPGAs are configured by **downloading a stream of bits** that set transmission gates to make the required internal connections.
-- A PLD may have hundreds to millions of gates, so a special **array logic** symbol is used (Fig. 7.1): instead of many input lines into a gate, a **single line** enters the gate, and the input lines cross it at right angles, connected through internal fuses. AND gates are drawn the same way.
+A PLD allows a designer to implement logic functions without wiring every individual gate externally. The required connections are established by programming the device.
+
+Early programmable devices often used fuse links. A fuse link initially provides a connection; programming applies a controlled electrical pulse to open selected links. Other technologies use different mechanisms:
+
+- Fuse or antifuse technology: programming opens or permanently creates selected connections, depending on the device.
+- EPROM/EEPROM or flash configuration: electrical charge is used to retain configuration information.
+- SRAM-based FPGA: configuration bits control internal switches and routing multiplexers. The configuration is normally loaded when the device powers up.
+
+Therefore, the description “programming means blowing fuses” is a useful explanation of some early PLDs, but it is not true of every modern PLD or FPGA.
+
+**Common programmable logic devices include:**
+
+- ROM: a fixed decoder structure with programmable output connections.
+- PAL: programmable AND array and fixed OR array.
+- PLA: programmable AND array and programmable OR array.
+- FPGA: a field-programmable gate array containing configurable logic blocks, programmable interconnections and often other specialised resources.
+
+> [!note] In this topic, programming a PLD means configuring hardware connections or logic resources. It is not the same thing as writing an ordinary software program for a general-purpose computer.
+
+### Array-logic symbols
+
+A large PLD may contain many logic terms and connections. Drawing every individual connection would make the circuit diagram difficult to read. An array-logic diagram therefore uses simplified symbols:
+
+- Input lines run across or into an array.
+- Product-term gates are represented by AND-array structures.
+- Output functions are represented by OR-array structures.
+- A marked crosspoint indicates a programmed connection; an unmarked crosspoint indicates no connection.
+
+The exact meaning of a dot, cross or missing link depends on the diagram's notation. Always read the legend and the stated programming convention.
 
 ## Memory Units and Words {#t12-memory-unit}
 
-> [!source] **Source:** Mano & Ciletti Sections 7.1–7.3 and 7.5 (Memory and Programmable Logic), the combinational lecture note on *memory address decoding*, and the memory questions in the 2016/2017 paper (Q51–Q65 and theory Q1c). No dedicated lecturer slides for this topic were found in the uploads.
+### Words and bytes
 
-> [!def] **Memory unit:** a collection of storage cells together with the circuits needed to transfer information **into** and **out of** them.
+> [!def] **Word:** a group of bits treated and transferred as one unit by a memory organisation or processor.
 
-> [!def] **Word:** a group of bits that moves in and out of memory **as a single unit**. A word may represent a number, an instruction, characters or any binary-coded information. A group of 8 bits is a **byte**.
+> [!def] **Byte:** a group of 8 bits.
 
-### Block diagram of a memory unit
+A word can represent a number, an instruction, a character code or any other binary-coded information.
 
-A memory unit has:
+**Examples:**
 
-| Lines | Number | Purpose |
+- 8-bit word = 1 byte.
+- 16-bit word = 2 bytes.
+- 32-bit word = 4 bytes.
+- 64-bit word = 8 bytes.
+
+The word size is determined by the memory or system organisation. A word is not necessarily 8 bits.
+
+### How a memory unit is organised
+
+**A memory is commonly described by:**
+
+\[
+\text{Number of words}\times\text{number of bits per word}
+\]
+
+For example, a 1K × 16 memory contains 1K words, each 16 bits wide.
+
+A memory unit normally has the following signal groups:
+
+| Signal group | Number | Function |
 |---|---|---|
-| **Address lines** | *k* | select one word out of **2ᵏ** words |
-| **Data input lines** | *n* | carry the word to be stored |
-| **Data output lines** | *n* | carry the word read out |
-| **Control lines** | 2 | Read and Write (or Memory Enable + Read/Write) |
+| Address lines | \(k\) | Select one of the memory words |
+| Data input lines | \(n\) | Carry the \(n\)-bit word to be written |
+| Data output lines | \(n\) | Carry the \(n\)-bit word being read |
+| Control lines | Depends on design | Enable the chip and select read or write |
 
-- Each word has an **address** from 0 to 2ᵏ − 1.
-- An **internal decoder** takes the *k*-bit address and selects the word.
+Some memory devices use a shared bidirectional data bus rather than separate data-input and data-output pins.
 
-### Memory size notation
+### Address lines and number of words
 
-A memory is described as **(number of words) × (bits per word)**.
+Each address line can be either 0 or 1. Therefore, \(k\) address lines can represent:
 
-| Memory | Address bits | Bits per word | Total capacity |
-|---|---|---|---|
-| 1K × 16 | 10 (2¹⁰ = 1024) | 16 | 16K bits = 2K bytes |
-| 64K × 10 | 16 (2¹⁶ = 65,536) | 10 | 640K bits |
-| 4 × 4 | 2 | 4 | 16 bits |
+\[
+2^k
+\]
 
-> [!exam] **Capacity = M words × n bits = M·n bits.** The number of address bits *k* depends **only** on the number of words: 2ᵏ ≥ M. (2016/2017 MCQ: "A memory of M words with each word having n bits has a total capacity of … bits" → **M × n**.)
+different binary combinations.
 
-> [!example] **Test question:** *"A 3-megapixel digital camera stores an eight-bit number for the brightness of each of the primary colours (red, green, blue) in each pixel. If every bit is stored, how many pictures can be stored on a 128-megabyte card?"* Each pixel = 3 × 8 bits = **3 bytes**; one picture = 3M pixels × 3 bytes = **9 MB**; 128 MB ÷ 9 MB = 14.2 → **14 pictures** (using the same "mega" for pixels and bytes).
+If a memory has \(M\) words, the minimum number of address lines is the smallest integer \(k\) satisfying:
 
-### More detail from Mano 7.2
+\[
+2^k\geq M
+\]
 
-#### Words and bytes
+For a memory containing exactly \(2^k\) words, every possible address combination selects one word.
 
-> [!def] **Word:** a group of bits that moves **in and out of storage as a unit**. It may represent a number, an instruction, alphanumeric characters or other binary-coded information.
-> **Byte:** a group of **8 bits**.
+The addresses of a \(2^k\)-word memory range from:
 
-- Most memories use words that are **multiples of 8 bits**: a 16-bit word = 2 bytes; a 32-bit word = 4 bytes.
-- The **capacity** of a memory is usually stated as the **total number of bytes** it can store.
+\[
+0\quad\text{to}\quad 2^k-1
+\]
 
-#### Block diagram of a memory unit (Fig. 7.2)
+**Example:** A memory has 10 address lines.
 
-| Lines | Purpose |
+\[
+2^{10}=1024
+\]
+
+It can therefore select 1,024 words. The addresses range from 0 to 1,023.
+
+### Memory capacity
+
+> [!important] **Total storage capacity**
+>
+> \[\boxed{\text{Capacity}=\text{number of words}\times\text{bits per word}}\]
+
+If a memory contains \(M\) words, each with \(n\) bits:
+
+\[
+C=M\times n\text{ bits}
+\]
+
+**To convert bits to bytes:**
+
+\[
+\text{Bytes}=\frac{\text{Number of bits}}{8}
+\]
+
+| Memory organisation | Number of words | Address bits | Bits per word | Total capacity |
+|---|---|---|---|---|
+| \(1K\times16\) | 1,024 | 10 | 16 | 16,384 bits = 2,048 bytes |
+| \(64K\times10\) | 65,536 | 16 | 10 | 655,360 bits |
+| \(4\times4\) | 4 | 2 | 4 | 16 bits |
+| \(2K\times8\) | 2,048 | 11 | 8 | 16,384 bits = 2,048 bytes |
+
+> [!exam] Common examination point: the number of address bits depends on the number of words, not on the number of bits in each word. The word width determines the number of data bits transferred in one word operation.
+
+### Binary memory-size units
+
+Many digital-design textbooks use the following powers-of-two convention:
+
+| Textbook notation | Number |
 |---|---|
-| **n data input lines** | the information to be stored |
-| **n data output lines** | the information coming out |
-| **k address lines** | select **one word** out of the 2ᵏ words |
-| **Write** control | transfer data **into** memory |
-| **Read** control | transfer data **out of** memory |
+| \(1K\) | \(2^{10}=1,024\) |
+| \(1M\) | \(2^{20}=1,048,576\) |
+| \(1G\) | \(2^{30}=1,073,741,824\) |
 
-> [!def] **Address:** the identification number of a word, from **0 to 2ᵏ − 1**, where k is the number of address lines. An **internal decoder** accepts the k-bit address and opens the paths to the selected word.
+In modern technical writing, the corresponding precise binary names are KiB, MiB and GiB:
 
-> [!exam] **Size letters:** **K (kilo) = 2¹⁰**, **M (mega) = 2²⁰**, **G (giga) = 2³⁰**. So **64K = 2¹⁶**, **2M = 2²¹**, **4G = 2³²**. Memories range from 1,024 words (10 address bits) to 2³² words (32 address bits).
+- 1 KiB = 1,024 bytes.
+- 1 MiB = 1,024 KiB.
+- 1 GiB = 1,024 MiB.
 
-#### Example: a 1K × 16 memory (Fig. 7.3)
+Decimal units (KB, MB and GB) can mean powers of 10 in some contexts. In an examination, follow the convention stated in the question or taught in the course.
 
-- 1K = 1,024 = 2¹⁰ words of 16 bits (2 bytes) each → capacity **2,048 = 2K bytes**.
-- Addresses run from decimal **0 to 1,023**; binary addresses have **10 bits** – the first is ten 0s, the last ten 1s (1,023 = 1111111111).
+### Worked example 1: a 1K × 16 memory
 
-| Binary address | Decimal | Memory content |
-|---|---|---|
-| 0000000000 | 0 | 1011010101011101 |
-| 0000000001 | 1 | 1010101110001001 |
-| 0000000010 | 2 | 0000110101000110 |
-| ⋮ | ⋮ | ⋮ |
-| 1111111101 | 1021 | 1001110100010100 |
-| 1111111110 | 1022 | 0000110100011110 |
-| 1111111111 | 1023 | 1101111000100101 |
+**Question:** Find the number of words, address lines, bits and bytes in a \(1K\times16\) memory.
 
-- When a word is read or written, all **16 bits** are handled **as one unit**.
-- Another example: a **64K × 10** memory has **16 address bits** (64K = 2¹⁶) and 10 bits per word.
+**Step 1:** Convert 1K to a number of words.
 
-> [!exam] The number of **address bits** depends only on the **number of words**, not on the bits per word: choose k so that **2ᵏ ≥ m**, where m is the total number of words.
+\[
+1K=2^{10}=1024\text{ words}
+\]
+
+**Step 2:** Find the number of address lines.
+
+\[
+2^{10}=1024
+\]
+
+Therefore, 10 address lines are required.
+
+**Step 3:** Find the total number of bits.
+
+\[
+1024\times16=16,384\text{ bits}
+\]
+
+**Step 4:** Convert to bytes.
+
+\[
+\frac{16,384}{8}=2,048\text{ bytes}
+\]
+
+**Answer:** 1,024 words, 10 address lines, 16 bits per word, 16,384 bits or 2,048 bytes (2 KiB).
+
+### Worked example 2: a 64K × 10 memory
+
+**Question:** Determine the address-line requirement and total capacity of a \(64K\times10\) memory.
+
+\[
+64K=64\times1024=65,536=2^{16}\text{ words}
+\]
+
+**Address lines:**
+
+\[
+k=16
+\]
+
+**Total capacity:**
+
+\[
+65,536\times10=655,360\text{ bits}
+\]
+
+**In bytes:**
+
+\[
+655,360/8=81,920\text{ bytes}
+\]
+
+**Answer:** 16 address lines and 655,360 bits (81,920 bytes).
+
+### Worked example 3: digital-camera storage
+
+**Question:** A camera has 3 million pixels. Each pixel stores 8 bits for each of the red, green and blue components. How many pictures can fit on a 128-megabyte card?
+
+**Step 1:** Find the bits used by one pixel.
+
+\[
+3\text{ colour components}\times8\text{ bits}=24\text{ bits}
+\]
+
+**Step 2:** Convert to bytes.
+
+\[
+24/8=3\text{ bytes per pixel}
+\]
+
+**Step 3:** Find the size of one picture.
+
+\[
+3,000,000\times3=9,000,000\text{ bytes}
+\]
+
+**Using decimal MB:**
+
+\[
+9,000,000\text{ bytes}=9\text{ MB}
+\]
+
+**Step 4:** Divide the card capacity by the picture size.
+
+\[
+128/9=14.22\ldots
+\]
+
+Only complete pictures can be stored, so the maximum is 14 pictures, assuming no space is used by file-system overhead, metadata or compression.
+
+> [!note] If the question uses binary MiB rather than decimal MB, the numerical result can differ slightly. State the unit convention used.
 
 ## Read and Write Operations {#t12-read-write}
 
-> [!def] **Write operation:** transferring a new word **into** a selected memory location. **Read operation:** transferring a stored word **out** of a selected location (the stored word is not changed – reading is non-destructive).
+### Write operation
 
-### Steps for a write
+A write operation stores a new word in the memory location selected by the address.
 
-1. Apply the **binary address** of the word to the address lines.
-2. Apply the **data bits** to the data input lines.
-3. Activate the **write** input.
+**The general steps are:**
 
-### Steps for a read
+1. Place the required binary address on the address lines.
+2. Place the data word on the data-input lines.
+3. Select or enable the memory chip.
+4. Activate the write control for the required time.
+5. Ensure the address and data meet the memory's setup and hold requirements.
 
-1. Apply the **binary address** of the word to the address lines.
-2. Activate the **read** input.
+The selected word is updated. Other unselected words should retain their contents.
 
-### Control inputs on memory chips (Mano Table 7.1)
+### Read operation
 
-| Memory Enable (chip select) | Read/Write | Operation |
+A read operation retrieves the word stored at the selected address.
+
+**The general steps are:**
+
+1. Place the required binary address on the address lines.
+2. Enable the memory chip.
+3. Activate the read control.
+4. Allow the memory's access time to elapse.
+5. Read the resulting data from the output lines.
+
+**A normal RAM read is non-destructive:** it does not intentionally change the stored word.
+
+### Memory enable and read/write control
+
+The following is the control convention used in the supplied Mano table:
+
+| Memory enable | Read/Write | Operation |
 |---|---|---|
-| 0 | X | **None** – chip not selected |
-| 1 | 0 | **Write** to the selected word |
-| 1 | 1 | **Read** from the selected word |
+| 0 | X | No operation; chip is not selected |
+| 1 | 0 | Write |
+| 1 | 1 | Read |
 
-> [!exam] In this convention, a **0** on Read/Write means **write** and a **1** means **read**. The **memory enable / chip select** picks one chip in a multi-chip memory; when it is 0, **no word is selected** and nothing happens.
+**Here, \(X\) means “don't care”:** when the chip is disabled, the Read/Write value does not affect the operation.
 
-### Timing terms
+> [!warning] Check the polarity of real memory pins. Some devices use active-low chip select, output enable or write enable pins. A bar over a signal name (for example, \(\overline{WE}\)) means that the signal is active when low. Do not assume every manufacturer's pin convention matches the simplified table above.
 
-- **Access time:** time needed to select a word and **read** it.
-- **Cycle time:** time needed to complete a **write** operation.
+### Access time and memory cycle time
 
-**Example (Mano):** a CPU with a 50 MHz clock has a 20 ns period; a memory with 50 ns access/cycle time therefore needs **at least 2½ (in practice 3) clock cycles** per memory request.
+> [!def] **Access time:** the time between applying a valid address/control condition and the point at which valid data is available from the memory during a read.
 
-### Timing waveforms in detail (Fig. 7.4)
+> [!def] **Memory cycle time:** the minimum interval between the starts of successive memory operations of the specified type, allowing the memory to complete the previous operation and recover.
 
-- Memory is controlled by an external device such as the **CPU**, which has its own clock. The memory has **no internal clock** – its operations are set by the control inputs.
+Some introductory treatments describe the cycle time in connection with completing a write. In practical memory specifications, cycle time is not simply another name for write duration; its exact definition depends on the memory device and operation.
 
-> [!def] **Access time:** the time needed to **select a word and read it**.
-> **Cycle time:** the time needed to **complete a write operation**.
+### Worked example: memory and CPU clock
 
-- Access time and cycle time must fit within a **fixed number of CPU clock cycles**.
+**Question:** A CPU operates at 50 MHz. A memory has an access time of 50 ns. How many CPU clock periods are needed to cover at least this access time?
 
-**Example:** CPU clock **50 MHz** → period **20 ns**. Memory access and cycle time ≤ **50 ns**. So each memory request needs at least **2½, possibly 3** clock cycles (T₁, T₂, T₃).
+**Step 1:** Calculate the CPU clock period.
 
-- **Write cycle:** the CPU supplies the address and input data at the start of T₁. Memory enable and Read/Write are activated **after the address lines are stable** (so other words are not destroyed): memory enable goes **high**, Read/Write goes **low** (write). Both stay active for at least 50 ns; address and data stay stable a short time after. The write finishes at the end of T₃; the CPU can use memory again at the next T₁.
-- **Read cycle:** the CPU supplies the address; memory enable and Read/Write are both **high** (read). The memory puts the selected word on the output lines within **50 ns** of memory enable; the CPU takes the data into a register on the **negative transition of T₃**.
+\[
+T=\frac{1}{f}
+\]
+
+\[
+T=\frac{1}{50\times10^6}=20\times10^{-9}\text{ s}=20\text{ ns}
+\]
+
+**Step 2:** Divide the memory access time by the CPU period.
+
+\[
+\frac{50\text{ ns}}{20\text{ ns}}=2.5\text{ clock periods}
+\]
+
+**Step 3:** Determine a whole number of periods.
+
+A design that allocates whole clock periods must allow at least 3 periods, subject to the processor's actual timing and interface requirements.
+
+**Answer:** 2.5 clock periods mathematically; at least 3 whole CPU clock periods in the simplified example.
+
+### Reading memory timing diagrams
+
+A timing diagram shows how address, data and control signals change over time.
+
+**For a write operation:**
+
+- The address must be valid and stable before the write is accepted.
+- The data input must be valid during the required write interval.
+- The write control is activated.
+- Address and data must remain stable for the specified hold interval.
+- The memory completes the write before another operation is started, as required by its cycle-time specification.
+
+**For a read operation:**
+
+- The address is applied.
+- The chip and read controls are activated.
+- The memory decodes the address and retrieves the selected word.
+- Valid data appears after the access delay.
+- The receiving register samples the data at a time when it is guaranteed to be valid.
+
+A CPU may use wait states or multiple clock periods when the memory is slower than the processor.
+
+> [!exam] Do not confuse clock period with memory access time. The clock period is determined by the CPU clock frequency. Access time is a property of the memory and its operating conditions.
 
 ## Types of Memory {#t12-types}
 
-> [!def] **Random-Access Memory (RAM):** memory in which the time to read or write **any** location is the **same**, wherever the location is. (In contrast, data on magnetic tape takes longer to reach depending on its position.)
+### Random-access and sequential-access memory
 
-| Type | Meaning |
+> [!def] **Random-access memory:** memory in which any location can be selected directly, and access time is approximately independent of the location selected.
+
+| Random access | Sequential access |
 |---|---|
-| **SRAM (static RAM)** | stores bits in internal **latches**; keeps data as long as power is on; fast |
-| **DRAM (dynamic RAM)** | stores bits as **charge on capacitors**; must be **refreshed** periodically; denser and cheaper per bit |
-| **Volatile memory** | loses its contents when power is switched off (RAM) |
-| **Non-volatile memory** | keeps its contents without power (ROM, magnetic disk, flash) |
-| **ROM (read-only memory)** | permanent binary information stored by the designer; only read operations; k address inputs select one of 2ᵏ words; no data inputs |
+| The required location is selected directly using an address. | Information is reached in sequence or at positions that depend on the storage medium. |
+| Access time is broadly independent of the selected location. | Access time can depend on where the information is located. |
+| Examples include semiconductor RAM. | Traditional magnetic tape is a clear example. |
 
-ROM variants: mask-programmed ROM, **PROM** (programmable once), **EPROM** (erasable with UV light), **EEPROM** (electrically erasable), **flash** – see the Read-Only Memory section.
+A magnetic disk can support direct access to blocks, although seek and rotational delays can make access time variable. It should not be treated as identical to tape.
 
-### Types of memories in detail (Mano 7.2)
+### Static RAM (SRAM)
 
-| Random-access memory | Sequential-access memory |
-|---|---|
-| words are separated in space; each occupies one location | information is available **only at certain intervals of time** (e.g. magnetic disk or tape) |
-| access time is **always the same** | access time is **variable** – depends on the word's position relative to the read head |
+> [!def] **SRAM:** a random-access memory that stores each bit using a bistable circuit, commonly a latch or flip-flop-based cell.
 
-| Static RAM (SRAM) | Dynamic RAM (DRAM) |
-|---|---|
-| stores bits in **internal latches** | stores bits as **electric charge on capacitors** (MOS transistors) |
-| information stays valid as long as **power is applied** | charge leaks away, so it must be **refreshed** – cycling through the words every few milliseconds |
-| **easier to use**, **shorter** read and write cycles | **lower power** and **larger capacity** per chip |
+**Characteristics:**
 
-> [!def] **Volatile memory:** loses its information when power is turned off – e.g. **CMOS RAMs, both static and dynamic**.
-> **Nonvolatile memory:** keeps its information after power is removed – e.g. **magnetic disk** (data stored as direction of magnetisation) and **ROM**.
+- Retains its stored bit while power is supplied.
+- Does not require periodic refresh in the way DRAM does.
+- Usually has lower access latency than comparable DRAM.
+- Uses more transistors per bit, so its cell is larger.
+- Commonly used for processor caches, buffers and other high-speed storage.
 
-- Nonvolatile memory lets computers keep programs needed after power-on. Programs/data that cannot be altered are in **ROM**; large programs are kept on **magnetic disks** and moved into RAM as needed. Before power-off, information in RAM is transferred to disk so it is kept.
+An SRAM cell is commonly implemented using six transistors, although particular cell designs can differ.
 
-Full ROM details (types, programming, combinational use) are in the **Read-Only Memory** section below.
+### Dynamic RAM (DRAM)
+
+> [!def] **DRAM:** a random-access memory that stores information as electrical charge in a capacitor controlled by a transistor.
+
+**Characteristics:**
+
+- The capacitor's charge gradually leaks away.
+- Stored data must be refreshed periodically.
+- A basic DRAM cell uses fewer components than a typical SRAM cell.
+- Its higher cell density makes it suitable for large main-memory capacities.
+- DRAM access involves additional sensing and refresh operations.
+
+### SRAM compared with DRAM
+
+| Feature | SRAM | DRAM |
+|---|---|---|
+| Basic storage | Bistable latch-like circuit | Capacitor charge |
+| Refresh | No periodic refresh required | Periodic refresh required |
+| Typical speed | Faster | Typically slower |
+| Cell size | Larger | Smaller |
+| Density | Lower | Higher |
+| Cost per bit | Usually higher | Usually lower |
+| Common use | Cache and small high-speed buffers | Main memory |
+
+> [!note] Avoid absolute claims such as “DRAM always consumes less power.” Power depends on capacity, technology, refresh rate, access pattern and operating conditions. The key introductory comparison is that DRAM offers higher density and lower cost per bit, at the cost of refresh and generally more complex timing.
+
+### Volatile and non-volatile memory
+
+> [!def] **Volatile memory:** memory that requires power to retain its stored information.
+
+> [!def] **Non-volatile memory:** memory that retains stored information when power is removed.
+
+**Examples:**
+
+- SRAM and DRAM are volatile.
+- ROM, flash memory and magnetic storage are non-volatile.
+
+RAM and volatility are not exact synonyms. “RAM” refers to the access organisation and read/write capability; “volatile” describes whether data survives power loss.
+
+### Read-only memory (ROM)
+
+> [!def] **Read-only memory (ROM):** non-volatile memory that stores information intended to be read during normal operation. In a basic ROM model, the stored contents are fixed and there is no ordinary write operation.
+
+**A ROM has:**
+
+- Address inputs to select a stored word.
+- Data outputs to provide the selected word.
+- One or more enable inputs.
+- No ordinary data-input lines for writing a new word during normal operation.
+
+Different ROM families can be programmed or erased during manufacturing or by special procedures. Therefore, “read-only” describes its normal use, not necessarily an inability to change the contents under any circumstances.
 
 ## Memory Cells and Internal Organisation {#t12-decoding}
 
-> [!def] **Binary (memory) cell:** the basic storage circuit for **one bit**, usually modelled as a latch with gates that control reading and writing.
+### Binary memory cell
 
-### Inputs of a binary cell (Mano Fig. 7.5)
+> [!def] **Binary memory cell:** the basic storage element that holds one binary bit, either 0 or 1.
 
-| Input | Purpose |
-|---|---|
-| **Select** | enables the cell for **reading or writing** (from the address decoder) |
-| **Read/Write** | decides the **type of operation**: 1 = read, 0 = write |
-| **Input** | the data bit to store (during write) |
-| **Output** | the stored bit (during read) |
+**A simplified memory cell has:**
 
-> [!exam] **2016/2017 MCQs (D latch memory):** the **select** input is used for "enabling the cell for reading or writing"; the **read/write** input "determines the type of operation"; a **zero** on read/write signifies a **write**; a **one** signifies a **read**.
+- A Select input to enable the cell.
+- A Read/Write control to choose the operation.
+- A Data input used during a write.
+- A Data output used during a read.
+- An internal storage element, commonly represented by a latch in introductory diagrams.
 
-### A 4 × 4 RAM (memory decoding)
+The exact transistor-level circuit depends on the memory technology.
 
-1. A **2-to-4 decoder** with a **memory enable** input decodes the 2-bit address.
-2. Each decoder output selects **one word** (a row of 4 binary cells).
-3. When **memory enable = 0**, all decoder outputs are 0 – **no word is selected**.
-4. When **memory enable = 1**, the word whose number is on the address lines is selected, and Read/Write chooses the operation.
-5. During a read, the bits of the selected word go through OR gates to the output lines.
+### Cell operation
 
-> [!example] **2016/2017 theory Q1(c): "Describe how to construct a memory chip of 2 words where each word has 2 bits using a D latch decoder."** Use **4 D-latch cells** arranged as 2 rows (words) × 2 columns (bits). A **1-to-2 decoder** (one address bit) with an enable selects word 0 or word 1. Each cell's enable = (word select) AND (write); each cell's output is gated by (word select) AND (read) and ORed per bit column to give the 2 output lines. Data input lines go to the D inputs of both cells in the same column.
+Using the convention in the supplied Mano example:
 
-### Internal construction (Mano 7.3)
-
-- A RAM of **m words × n bits** contains **m × n binary storage cells** plus decoding circuits.
-
-> [!def] **Binary cell (BC):** the basic building block of a memory – stores **one bit**. Modelled (Fig. 7.5) as an **SR latch with gates forming a D latch**; in reality an electronic circuit of **four to six transistors**. Inputs: **Select**, **Read/Write**, **Input**; one **Output**.
-
-- **Select** enables the cell for reading or writing.
-- **Read/Write = 1 → read:** a path from the latch to the output.
-- **Read/Write = 0 → write:** a path from the input to the latch.
-- A cell must be **very small** so that many can be packed onto a chip.
-
-### The 4 × 4 RAM in Mano's words (Fig. 7.6)
-
-- **4 words × 4 bits = 16 binary cells**. Four words need **2 address lines**, which go through a **2 × 4 decoder** to select one word.
-- The decoder is enabled by **memory enable**: if 0, all decoder outputs are 0 and **no word is selected**; if 1, the address picks one of the four words.
-- **Read:** the 4 bits of the selected word go through **OR gates** (drawn with array logic) to the outputs.
-- **Write:** the input data goes into the 4 cells of the selected word.
-- Unselected cells are **disabled** and keep their values. With memory enable = 0, all cells stay unchanged whatever Read/Write is.
-
-> [!exam] A memory with **2ᵏ words of n bits** needs **k address lines** feeding a **k × 2ᵏ decoder**; each decoder output selects one n-bit word. Commercial RAMs may have thousands of words of 1 to 64 bits.
-
-### Coincident (two-dimensional) decoding (Fig. 7.7)
-
-- A decoder with k inputs and 2ᵏ outputs needs **2ᵏ AND gates with k inputs each**.
-- **Idea:** arrange the cells in an array **as close to square as possible** and use **two k/2-input decoders** – one for **rows (X)**, one for **columns (Y)**. A word is selected by the **coincidence** of one X line and one Y line.
-
-**1K-word memory:**
-
-| | One decoder | Two decoders |
+| Select | Read/Write | Cell operation |
 |---|---|---|
-| Decoder(s) | one **10 × 1,024** | two **5 × 32** |
-| AND gates | **1,024** gates, 10 inputs each | **64** gates, 5 inputs each |
+| 0 | X | Cell disabled; stored bit remains unchanged |
+| 1 | 0 | Input data is written into the cell |
+| 1 | 1 | Stored bit is made available at the output |
 
-- The **5 most significant** address bits go to **X**, the **5 least significant** to **Y**. 32 rows × 32 columns = 1,024 words; each intersection is a word of any number of bits.
+The Select input determines whether the cell is enabled. The Read/Write input determines what operation is performed while it is enabled.
 
-> [!example] **Word at address 404:** 404 in 10-bit binary = **01100 10100**. So **X = 01100 = 12** and **Y = 10100 = 20**. The word is at **X decoder output 12** and **Y decoder output 20**.
+### Constructing a 4 × 4 RAM
 
-### Address multiplexing (Fig. 7.8)
+**A \(4\times4\) RAM contains:**
 
-- An **SRAM cell** typically has **six transistors**; a **DRAM cell** has **one MOS transistor and a capacitor**, which must be refreshed.
+- 4 words.
+- 4 bits per word.
+- 16 binary storage cells.
+- 2 address lines, because \(2^2=4\).
+- A 2-to-4 decoder to select one word.
 
-> [!exam] **Why DRAM for large memories:** about **4 times the density** of SRAM, cost per bit **3–4 times less**, and **lower power**. This makes DRAM the preferred technology for large memories in personal computers. DRAM chips range from **64K to 256M bits**; most have a **1-bit word**, so several chips are combined for a larger word.
+The four rows represent the four words. Each row contains four cells, one for each bit position.
 
-> [!def] **Address multiplexing:** using **one set of address pins** for both parts of the address – the **row address first, then the column address** – to reduce the number of pins and the package size.
+**Operation:**
 
-**64K-word DRAM example:**
-- Cells in **256 rows × 256 columns** = 2⁸ × 2⁸ = 2¹⁶ = 64K words; one data-in line, one data-out line, a read/write control, an **8-bit address input** and two strobes.
-- **RAS (row address strobe)** enables the 8-bit **row register**; **CAS (column address strobe)** enables the 8-bit **column register**. The bar over the names means they are **active at 0**.
+1. The two address bits enter the decoder.
+2. The decoder activates the select line for one word.
+3. During a write, the four data-input bits are stored in the four cells of the selected row.
+4. During a read, the selected row's four stored bits are connected to the data outputs.
+5. Unselected rows retain their stored information.
 
-**Steps (16-bit address applied in two parts):**
-1. Both strobes start at **1**.
-2. Apply the 8-bit **row address**; drive **RAS to 0** → the row address is loaded and the row decoder selects one row.
-3. After the row selection settles, **RAS returns to 1**.
-4. Apply the 8-bit **column address**; drive **CAS to 0** → the column address is loaded and the column decoder is enabled.
-5. Both decoders have selected the **one cell**; a read or write is performed.
-6. **CAS must return to 1** before another memory operation.
+### Worked example: construct a 2-word × 2-bit memory
 
-### Building bigger memories from chips
+**Question:** Describe how to construct a memory chip with 2 words, each containing 2 bits, using D-latch cells and a decoder.
 
-Several memory chips can be combined: a **decoder drives the chip-select (CS) inputs**, so the high address bits choose a chip and the low address bits choose the word inside it (see the memory address decoder in Topic 8).
+**Step 1:** Find the number of storage cells.
+
+\[
+2\text{ words}\times2\text{ bits per word}=4\text{ cells}
+\]
+
+**Step 2:** Find the address lines.
+
+\[
+2^k=2\Rightarrow k=1
+\]
+
+One address line is needed.
+
+**Step 3:** Select the word.
+
+Use a 1-to-2 decoder. Its two outputs select word 0 or word 1.
+
+**Step 4:** Arrange the cells.
+
+**Use two rows and two columns:**
+
+- Row 0 stores the two bits of word 0.
+- Row 1 stores the two bits of word 1.
+
+**Step 5:** Connect the data inputs.
+
+The first data-input line connects to the D input of the first bit cell in both rows; the second data-input line connects to the second bit cell in both rows. Only the selected row is enabled for writing.
+
+**Step 6:** Connect the read paths.
+
+Gate the output of each selected row onto the corresponding data-output line. The outputs from the two rows must not drive the same output simultaneously.
+
+**Answer:** four D-latch storage cells arranged as two 2-bit words, a 1-to-2 decoder, two data-input lines, two data-output lines and appropriate read/write gating.
+
+### General RAM construction
+
+A RAM containing \(M\) words of \(n\) bits requires:
+
+\[
+M\times n
+\]
+
+binary storage cells.
+
+If \(M=2^k\), the memory requires \(k\) address lines and a decoder with \(2^k\) word-select outputs.
+
+Each decoder output enables one complete word containing \(n\) cells.
+
+### Coincident (two-dimensional) decoding
+
+A single decoder for a memory with \(2^k\) words requires \(2^k\) output terms. A two-dimensional arrangement divides the address into row and column portions.
+
+Instead of using one large \(k\)-to-\(2^k\) decoder:
+
+- One decoder selects a row.
+- Another decoder selects a column.
+- The intersection of the selected row and column identifies the required word.
+
+For an even value of \(k\), the address can be divided into two groups of \(k/2\) bits.
+
+### Worked example: 1K-word memory
+
+**A 1K-word memory contains:**
+
+\[
+1K=1024=2^{10}\text{ words}
+\]
+
+It needs 10 address bits.
+
+**Single-decoder arrangement:**
+
+- One 10-to-1,024 decoder.
+- 1,024 output terms, each representing one word selection.
+
+**Two-dimensional arrangement:**
+
+- Split the 10 address bits into two groups of 5.
+- Use two 5-to-32 decoders.
+- Arrange the words as 32 rows by 32 columns.
+- The selected row and selected column identify one of the 1,024 word locations.
+
+The two-dimensional arrangement uses 64 decoder output terms (32 from each decoder), rather than 1,024 word-select terms from a single decoder. The complete memory still needs the necessary selection and gating circuitry at the intersections.
+
+### Worked example: address 404
+
+**Question:** In a 1K-word memory arranged as 32 rows × 32 columns, identify the row and column for address 404.
+
+**Convert 404 to 10-bit binary:**
+
+\[
+404=256+128+16+4
+\]
+
+\[
+404_{10}=0110010100_2
+\]
+
+**Split the address into two 5-bit groups:**
+
+\[
+01100\quad10100
+\]
+
+**Therefore:**
+
+- Row address \(X=01100_2=12\).
+- Column address \(Y=10100_2=20\).
+
+**Answer:** row 12, column 20.
+
+### Address multiplexing in DRAM
+
+DRAM arrays use row and column selection. To reduce the number of physical address pins, a DRAM can use the same address pins first for the row address and then for the column address. This is called address multiplexing.
+
+> [!def] **Address multiplexing:** using one set of address pins to carry different portions of an address at different times.
+
+**For a 64K-word memory:**
+
+\[
+64K=2^{16}=2^8\times2^8
+\]
+
+The array can be arranged as 256 rows × 256 columns. Eight row-address bits and eight column-address bits make the full 16-bit address.
+
+### RAS and CAS
+
+> [!def] **RAS (Row Address Strobe):** a control signal used to capture or select the row-address portion.
+
+> [!def] **CAS (Column Address Strobe):** a control signal used to capture or select the column-address portion.
+
+**In the active-low convention:**
+
+- \(\overline{RAS}\) is asserted low to capture the row address.
+- \(\overline{CAS}\) is asserted low to capture the column address.
+
+**Simplified sequence:**
+
+1. Place the row address on the address pins.
+2. Assert RAS to capture the row address.
+3. Place the column address on the same pins.
+4. Assert CAS to capture the column address.
+5. The row and column selections identify the required memory location.
+6. The memory performs the requested read or write according to its control signals and timing requirements.
+
+Modern DRAM interfaces use more advanced command and timing protocols, but the row-then-column principle explains the introductory concept.
+
+### Building a larger memory from smaller chips
+
+Smaller memory chips can be combined to create a memory with more words.
+
+**The general method is:**
+
+- Connect the lower-order address lines to the address inputs of all chips.
+- Use the higher-order address bits and a decoder to select one chip.
+- Connect corresponding data lines to the system data bus.
+- Ensure only the selected chip drives the shared output bus during a read.
+
+### Worked example: build 4K × 8 from 1K × 8 chips
+
+**Question:** How many \(1K\times8\) chips are required to construct a \(4K\times8\) memory?
+
+**Step 1:** Divide the required number of words by the words in each chip.
+
+\[
+\frac{4K}{1K}=4
+\]
+
+Four chips are required.
+
+**Step 2:** Find the address lines within each chip.
+
+\[
+1K=2^{10}
+\]
+
+Each chip therefore needs 10 address bits.
+
+**Step 3:** Find the extra address bits.
+
+\[
+4K=4096=2^{12}
+\]
+
+The complete memory needs 12 address bits. Ten select the location inside a chip; the remaining two select one of the four chips.
+
+**Step 4:** Connect the chips.
+
+- Connect the lower 10 address bits to all four chips.
+- Connect the upper 2 address bits to a 2-to-4 decoder.
+- Connect the decoder outputs to the chip-select inputs.
+- Share the eight data lines, ensuring only the selected chip drives the output.
+
+**Answer:** four \(1K\times8\) chips, with 10 within-chip address lines and a 2-to-4 decoder controlled by the two high-order address bits.
 
 ## Read-Only Memory (Mano 7.5) {#t12-rom}
 
-> [!source] **Mano & Ciletti, Section 7.5** · book p. 315 · PDF p. 333.
+### What is ROM?
 
-> [!def] **Read-only memory (ROM):** a memory device in which **permanent** binary information is stored. The designer specifies the information, which is embedded in the unit as an **interconnection pattern**; it stays even when **power is turned off and on again**.
+> [!def] **Read-only memory (ROM):** a non-volatile memory that stores a defined pattern of binary information and supplies the selected word when an address is applied.
 
-### ROM block diagram (Fig. 7.9)
+The information is represented by an internal connection or configuration pattern. The contents remain stored when power is removed.
 
-- **k inputs (address)** and **n outputs (data)** – a **2ᵏ × n ROM** stores 2ᵏ words of n bits.
-- **ROM has no data inputs**, because it has **no write operation**.
-- ROM chips have one or more **enable** inputs and sometimes **three-state outputs**, to build large ROM arrays.
+### ROM organisation
 
-### Internal logic of a 32 × 8 ROM (Fig. 7.10)
+**A ROM is described as:**
 
-- 32 words of 8 bits; **5 address inputs** (0–31) go into a **5 × 32 decoder**; each decoder output is one address.
-- The 32 decoder outputs connect to each of **8 OR gates**; each OR gate has 32 inputs.
-- **32 × 8 = 256 internal connections**, all **programmable**.
+\[
+2^k\times n
+\]
 
-> [!exam] In general, a **2ᵏ × n ROM** has an internal **k × 2ᵏ decoder** and **n OR gates**, each with **2ᵏ inputs** connected to every decoder output.
+where:
 
-> [!def] **Crosspoint:** a programmable intersection between two lines – like a switch that is **closed** (connected) or **open** (disconnected). A simple way: a **fuse** that normally connects the two points and is **blown** (opened) by a high-voltage pulse.
+- \(k\) is the number of address inputs.
+- \(2^k\) is the number of stored words.
+- \(n\) is the number of output bits per word.
 
-### Programming a ROM from a truth table (Table 7.3, Fig. 7.11)
+**A ROM has:**
 
-**Table 7.3 – ROM truth table (partial)**
+- \(k\) address inputs.
+- \(n\) data outputs.
+- Enable input(s), depending on the device.
+- No ordinary data-input lines in the basic read-only model.
 
-| I₄ I₃ I₂ I₁ I₀ | A₇ A₆ A₅ A₄ A₃ A₂ A₁ A₀ |
-|---|---|
-| 00000 | 1 0 1 1 0 1 1 0 |
-| 00001 | 0 0 0 1 1 1 0 1 |
-| 00010 | 1 1 0 0 0 1 0 1 |
-| 00011 | 1 0 1 1 0 0 1 0 |
-| ⋮ | ⋮ |
-| 11100 | 0 0 0 0 1 0 0 1 |
-| 11101 | 1 1 1 0 0 0 1 0 |
-| 11110 | 0 1 0 0 1 0 1 0 |
-| 11111 | 0 0 1 1 0 0 1 1 |
+### Internal logic of a ROM
 
-- Every **0** in the table = **no connection** (fuse blown); every **1** = a **connection**.
-- **Example – address 3 stores 10110010:** the fuses between decoder output 3 and the OR gates for **A₆, A₃, A₂, A₀** (the 0s) are blown. With input 00011, only decoder output 3 is 1; it reaches the OR gates of **A₇, A₅, A₄, A₁**, so the word **10110010** appears on the outputs. (In the figure, connections are marked with × instead of a dot.)
+A ROM can be understood as a decoder followed by OR gates.
 
-### Combinational circuit implementation
+**For a \(32\times8\) ROM:**
 
-- A **decoder generates all 2ᵏ minterms**; adding OR gates gives any combinational circuit (Section 4.9). A **ROM contains both the decoder and the OR gates** – it is a **minterm generator**.
+- There are 32 words.
+- Each word contains 8 bits.
+- Five address bits are required because \(2^5=32\).
+- A 5-to-32 decoder produces 32 word-select signals.
+- Eight OR gates generate the eight output bits.
+- The programmed connections determine which word-select signals contribute to each output.
 
-> [!exam] Two ways to view a ROM:
-> 1. A **memory unit** holding a fixed pattern of stored words.
-> 2. A unit that **implements a combinational circuit** – each output is a Boolean function written as a **sum of minterms**.
-> E.g. in Fig. 7.11, A₇(I₄, I₃, I₂, I₁, I₀) = Σ(0, 2, 3, …, 29).
+In the textbook's simplified array model, there can be up to:
 
-- To design with a ROM you only need to name the ROM (IC number) and give the **truth table** – no internal logic diagram is needed.
+\[
+32\times8=256
+\]
 
-### Example 7.1 – squaring circuit with a ROM
+programmable crosspoints.
 
-> [!example] **Design a combinational circuit with a ROM that takes a 3-bit number and outputs its square.**
->
-> **Table 7.4**
->
-> | A₂ A₁ A₀ | B₅ B₄ B₃ B₂ B₁ B₀ | Decimal |
-> |---|---|---|
-> | 000 | 000000 | 0 |
-> | 001 | 000001 | 1 |
-> | 010 | 000100 | 4 |
-> | 011 | 001001 | 9 |
-> | 100 | 010000 | 16 |
-> | 101 | 011001 | 25 |
-> | 110 | 100100 | 36 |
-> | 111 | 110001 | 49 |
->
-> - 3 inputs and **6 outputs** are needed.
-> - **B₀ = A₀** always → no ROM needed for it.
-> - **B₁ = 0** always → a known constant.
-> - So only **four outputs** (B₂–B₅) come from the ROM. Minimum size: 3 inputs (8 words) × 4 outputs = an **8 × 4 ROM** (Fig. 7.12).
->
-> | A₂ A₁ A₀ | B₅ B₄ B₃ B₂ |
-> |---|---|
-> | 000 | 0000 |
-> | 001 | 0000 |
-> | 010 | 0001 |
-> | 011 | 0010 |
-> | 100 | 0100 |
-> | 101 | 0110 |
-> | 110 | 1001 |
-> | 111 | 1100 |
+### Crosspoints and programming
 
-### Types of ROMs
+> [!def] **Crosspoint:** a programmable intersection between a decoder output line and an output-function line. It determines whether the selected word contributes to a particular output bit.
 
-| Type | How it is programmed | Notes |
-|---|---|---|
-| **Mask-programmed ROM** | by the **semiconductor company** in the last fabrication step, from the customer's truth table | costly custom mask fee – economical **only for large quantities** |
-| **PROM** (programmable ROM) | by the **user** in the laboratory, using a **PROM programmer**: fuses are blown with a high-voltage pulse | arrives with all fuses intact (**all 1s**); **blown fuse = 0, intact = 1**; for small quantities; **irreversible** – once programmed it cannot be changed |
-| **EPROM** (erasable PROM) | erased under **ultraviolet light** for a given time (discharges the internal floating gates) | returns to its initial state and can be **reprogrammed** |
-| **EEPROM / E²PROM** (electrically erasable PROM) | erased with an **electrical signal** | can be erased **without removing it from its socket** |
-| **Flash memory** | like EEPROM, with built-in circuitry to program and erase **in-circuit**, without a special programmer | erases **blocks** (e.g. 16–64 KB) at once; low power; used in phones, cameras, set-top boxes, laptops; about **10⁵ block-erase cycles** (subject to fatigue) |
+A programmed connection allows a decoder output to reach an OR gate. An unprogrammed connection prevents that contribution.
 
-> [!note] All ROM programming procedures are **hardware procedures**, even though the word "programming" is used.
+The exact physical meaning of a programmed or removed link depends on the technology. In a traditional fuse PROM, an intact fuse may represent a connection and a blown fuse may represent no connection. Do not assume the same physical convention applies to every ROM or FPGA technology.
 
-### Combinational PLDs (Fig. 7.13)
+### Programming a ROM from a truth table
 
-> [!def] **Combinational PLD:** an IC with programmable gates divided into an **AND array** and an **OR array**, giving an **AND–OR (sum-of-products)** implementation.
+A ROM can implement a combinational function by storing the output value for every possible input combination.
 
-| PLD | AND array | OR array | Notes |
+The input variables form the address. The output variables form the stored word.
+
+**For example, with five input variables:**
+
+- There are \(2^5=32\) possible input combinations.
+- A ROM needs 32 addressable words.
+- If there are eight output functions, each word is eight bits wide.
+- The required ROM organisation is \(32\times8\).
+
+For each input combination, the truth-table output is stored at the corresponding address.
+
+### ROM as a combinational logic circuit
+
+A decoder generates all minterms of its input variables. OR gates combine the required minterms to produce Boolean functions.
+
+Therefore, a ROM can implement a combinational circuit:
+
+1. Apply the circuit inputs to the ROM address pins.
+2. The decoder activates the minterm corresponding to the input combination.
+3. The programmed connections determine the output bits.
+4. The ROM produces the required output word.
+
+Each output can be written as a sum of minterms:
+
+\[
+F_i(I_0,I_1,\ldots,I_{k-1})=\Sigma m(\text{selected minterm indices})
+\]
+
+**A ROM is therefore both:**
+
+- A memory that stores a fixed table of output words.
+- A hardware implementation of one or more Boolean functions.
+
+### Worked example: 32 × 8 ROM
+
+**Question:** How many address inputs and output functions are needed for a \(32\times8\) ROM? How many crosspoints are present in the simplified full array?
+
+**Step 1:** Find address inputs.
+
+\[
+2^k=32\Rightarrow k=5
+\]
+
+**Step 2:** Find output lines.
+
+The word width is 8 bits, so there are eight output lines.
+
+**Step 3:** Find the maximum number of crosspoints in the full array.
+
+\[
+32\times8=256
+\]
+
+**Answer:** 5 address inputs, 8 output lines and 256 possible programmable crosspoints in the simplified array model.
+
+### Example 7.1: squaring circuit with a ROM
+
+**Question:** Design a combinational circuit that accepts a 3-bit unsigned number and produces its square.
+
+**The input is:**
+
+\[
+A=A_2A_1A_0
+\]
+
+The largest 3-bit unsigned number is 7.
+
+\[
+7^2=49
+\]
+
+**Since:**
+
+\[
+49_{10}=110001_2
+\]
+
+six output bits are required to represent every possible square from 0 to 49.
+
+| Input \(A_2A_1A_0\) | Decimal input | Square | Output \(B_5B_4B_3B_2B_1B_0\) |
 |---|---|---|---|
-| **PROM** | **fixed** (a decoder) | **programmable** | implements functions as **sum of minterms** |
-| **PAL** | **programmable** | **fixed** | AND gates give the product terms; each OR gate sums them |
-| **PLA** | **programmable** | **programmable** | the **most flexible**; product terms can be **shared** by any OR gate |
+| 000 | 0 | 0 | 000000 |
+| 001 | 1 | 1 | 000001 |
+| 010 | 2 | 4 | 000100 |
+| 011 | 3 | 9 | 001001 |
+| 100 | 4 | 16 | 010000 |
+| 101 | 5 | 25 | 011001 |
+| 110 | 6 | 36 | 100100 |
+| 111 | 7 | 49 | 110001 |
+
+**Step 1:** Find the number of address inputs.
+
+**There are three input bits, so the ROM needs:**
+
+\[
+2^3=8\text{ words}
+\]
+
+**Step 2:** Identify constant or directly available outputs.
+
+**From the table:**
+
+- \(B_0=A_0\), so this output can be connected directly to \(A_0\).
+- \(B_1=0\) for every input, so it can be connected to logic 0.
+
+**Step 3:** Find the ROM output width.
+
+The remaining outputs are \(B_2,B_3,B_4,B_5\), so four ROM output bits are required.
+
+**Answer:** an \(8\times4\) ROM is sufficient, together with a direct connection for \(B_0\) and a logic-0 connection for \(B_1\).
+
+| \(A_2A_1A_0\) | ROM outputs \(B_5B_4B_3B_2\) |
+|---|---|
+| 000 | 0000 |
+| 001 | 0000 |
+| 010 | 0001 |
+| 011 | 0010 |
+| 100 | 0100 |
+| 101 | 0110 |
+| 110 | 1001 |
+| 111 | 1100 |
+
+### Types of ROM
+
+| Type | Programming or erasing method | Important feature |
+|---|---|---|
+| Mask-programmed ROM | Contents are established during chip manufacture using a mask. | Economical for large quantities of identical devices; changing the contents requires a new manufacturing process. |
+| PROM | User programs the device, commonly by permanently changing fuse links. | Usually programmable once; programming is irreversible. |
+| EPROM | Erased using ultraviolet light in traditional EPROM devices. | Can be erased and programmed again; many devices must be removed from the circuit for erasure. |
+| EEPROM | Erased and programmed electrically. | Can be updated electrically, often without removing the chip from the circuit. |
+| Flash memory | A form of electrically erasable non-volatile memory, usually erased in blocks. | Widely used in USB drives, memory cards, phones, solid-state drives and embedded systems. |
+
+> [!note] Flash memory is closely related to EEPROM technology. A common distinction in introductory courses is that EEPROM supports more fine-grained electrical updates, while flash generally erases larger blocks. Actual erase and write granularity depends on the device.
+
+## Combinational Programmable Logic Devices {#t12-combinational-pld}
+
+### AND–OR implementation
+
+A combinational PLD can be represented by two logic arrays:
+
+1. An AND array that generates product terms.
+2. An OR array that combines product terms to form output functions.
+
+This structure naturally implements sum-of-products (SOP) Boolean expressions.
+
+**For example:**
+
+\[
+F=A'B+AC
+\]
+
+The AND array can generate the product terms \(A'B\) and \(AC\). The OR array combines them to produce \(F\).
+
+### PROM, PAL and PLA comparison
+
+| Device | AND array | OR array | Main characteristic |
+|---|---|---|---|
+| PROM | Fixed decoder structure | Programmable | Generates all minterms, then selects the required minterms for each output |
+| PAL | Programmable | Fixed | Programmable product terms feed fixed OR structures |
+| PLA | Programmable | Programmable | Product terms can be selected and shared flexibly among outputs |
+
+**PROM**
+
+**A PROM uses:**
+
+- A fixed AND structure, normally a decoder that generates all minterms.
+- A programmable OR structure that selects which minterms contribute to each output.
+
+It is suitable when the required functions are conveniently represented by a truth table or sum of minterms.
+
+**PAL**
+
+**A PAL uses:**
+
+- A programmable AND array to create selected product terms.
+- A fixed OR array to combine those terms into outputs.
+
+It is less flexible than a PLA in its product-term-to-output connections, but its structure can be simpler and efficient for many logic functions.
+
+**PLA**
+
+**A PLA uses:**
+
+- A programmable AND array.
+- A programmable OR array.
+
+The designer can create only the required product terms and connect them to the required output functions. A product term may be shared by more than one output, reducing duplicated logic.
+
+### Worked example: identify the PLD
+
+**Question:** A device has a programmable AND array and a fixed OR array. Identify it.
+
+**Step 1:** Check the AND array. It is programmable.
+
+**Step 2:** Check the OR array. It is fixed.
+
+**Step 3:** Compare with the PLD structures.
+
+A programmable AND array and fixed OR array describe a PAL.
+
+### Choosing between PROM, PAL and PLA
+
+- Use the PROM model when the design is naturally expressed as a complete truth table or minterm selection.
+- Use a PAL when programmable product terms and a fixed output structure are sufficient.
+- Use a PLA when both product-term generation and output-term connections need flexibility.
+
+Do not assume that one device is always best. The choice depends on the number of inputs and outputs, available product terms, sharing opportunities, device architecture and implementation constraints.
 
 ## Revision Summary {#t12-summary}
 
-- PLDs: ROM, PLA, PAL, FPGA – programmed by blowing fuses (or downloading bits). RAM = read/write; ROM = read only.
-- Coincident decoding: 1K words with two 5 × 32 decoders (64 gates); address 404 → X = 01100 (12), Y = 10100 (20). DRAM address multiplexing: RAS then CAS.
-- ROM: 2ᵏ × n ROM = k × 2ᵏ decoder + n OR gates; 32 × 8 ROM has 256 programmable crosspoints; Example 7.1 squarer → 8 × 4 ROM; PROM fixed AND/programmable OR, PAL programmable AND/fixed OR, PLA both programmable.
+### Memory fundamentals
 
-- Memory unit = storage cells + circuits for transferring data in and out.
-- *k* address lines → 2ᵏ words; capacity = words × bits per word (M·n bits).
-- Write: address → data → write. Read: address → read (non-destructive).
-- Memory enable 0 → no operation; 1 with R/W = 0 → write, R/W = 1 → read.
-- **Access time** (read) and **cycle time** (write).
-- **RAM** – same access time for every location; SRAM (latches) vs DRAM (capacitors, refresh). **ROM** – non-volatile, read only.
-- Binary cell: **select** enables read/write; **read/write** decides which.
-- 4 × 4 RAM: decoder + enable selects one word; coincident decoding reduces decoder size.
-## Deep Study: Memory Capacity, Addressing and Decoding {#t12-deep-memory}
+- A memory unit stores binary information and provides it when required.
+- A word is a group of bits transferred as one unit.
+- A byte contains 8 bits.
+- \(k\) address lines can select \(2^k\) locations.
+- Address range for \(2^k\) words: 0 to \(2^k-1\).
+- Capacity = number of words × bits per word.
+- Address width depends on the number of words, not the word width.
 
-> [!source] **Source:** Mano & Ciletti, Sections 7.1–7.3 and 7.5, together with the uploaded memory-decoder lecture note and past-question material.
+### Read and write
 
-### What memory organisation means
+- Write stores new information at the selected address.
+- Read retrieves the stored information.
+- Access time describes the delay to obtain valid read data.
+- Memory cycle time describes the minimum interval between successive memory operations, according to the device specification.
+- Check active-high and active-low control conventions.
 
-> [!def] **Textbook-based definition — memory unit:** a collection of storage locations in which binary information is stored and from which it can be retrieved.
+### Memory technologies
 
-**Simpler definition:** memory is an organised set of places where the computer keeps bits or words so it can read them later.
+- SRAM stores bits in latch-like circuits and does not need periodic refresh.
+- DRAM stores bits as capacitor charge and requires refresh.
+- Volatile memory loses data when power is removed.
+- Non-volatile memory retains data without power.
+- ROM stores information intended to remain available for reading.
 
-A memory is described by the number of words and the number of bits in each word. If a memory has 2ᵏ addressable words, it needs k address bits because k bits can select 2ᵏ different addresses.
+### Memory organisation
 
-### Four worked examples
+- A binary cell stores one bit.
+- A decoder selects a word.
+- A \(4\times4\) RAM has 16 storage cells and needs two address bits.
+- Coincident decoding uses row and column decoders.
+- DRAM address multiplexing presents row and column address portions at different times using RAS and CAS.
+- Larger memories can be built from smaller chips using shared address/data lines and chip selection.
 
-**Example 1 — Easy: find the number of addresses.** A memory has 5 address lines.
+### ROM and PLDs
 
-1. Number of address combinations = 2ᵏ.
-2. Here k=5.
-3. 2^5=32.
+- A \(2^k\times n\) ROM has \(k\) address inputs and \(n\) output bits.
+- A ROM can be viewed as a memory or as a combinational logic circuit.
+- PROM: fixed AND/decoder, programmable OR.
+- PAL: programmable AND, fixed OR.
+- PLA: programmable AND, programmable OR.
+- FPGA configuration technology varies; not every FPGA is programmed by blowing fuses.
 
-**Answer: 32 addressable locations.**
+## Examination Questions and Worked Solutions {#t12-exam-questions}
 
-**Example 2 — Easy: calculate storage capacity.** A memory contains 16 words, each 8 bits wide.
+### Question 1 — Foundational: memory capacity
 
-1. Number of words = 16.
-2. Bits per word = 8.
-3. Total capacity = 16×8=128 bits.
-4. Convert to bytes: 128/8=16 bytes.
+A memory contains 256 words, each 16 bits wide. Determine:
 
-**Answer: 128 bits or 16 bytes.**
+1. The number of address lines.
+2. The total capacity in bits.
+3. The total capacity in bytes.
 
-**Example 3 — Exam style: interpret a memory organisation.** A chip is organised as 1K × 8. Find the number of words, address lines, bits and bytes.
+**Solution**
 
-1. 1K words = 1,024 words = 2¹⁰, so 10 address lines are required.
-2. Each word is 8 bits wide.
-3. Total bits = 1,024×8=8,192 bits.
-4. Since 8 bits = 1 byte, capacity = 1,024 bytes = 1 KiB.
+**1. Address lines**
 
-**Answer: 1,024 words; 10 address lines; 8,192 bits; 1,024 bytes (1 KiB).**
+\[
+256=2^8
+\]
 
-**Example 4 — Exam style: build a larger memory from chips.** Construct a 4K × 8 memory using 1K × 8 chips. How many chips are needed, and how are the address lines used?
+Therefore, 8 address lines are required.
 
-1. Required words = 4K = 4,096; each chip stores 1K = 1,024 words.
-2. Number of chips = 4,096 / 1,024 = 4.
-3. Each chip has 10 address inputs because 1K = 2¹⁰.
-4. The lower 10 address bits connect in parallel to all four chips.
-5. The remaining two high-order address bits select which one of the four chips is enabled through a 2-to-4 decoder.
-6. The eight data lines are shared, while chip enable ensures only the selected chip responds.
+**2. Capacity in bits**
 
-**Answer: four 1K × 8 chips, with 10 shared within-chip address lines and a 2-to-4 decoder using the two high-order address bits.**
+\[
+256\times16=4096\text{ bits}
+\]
 
-### Address lines, data lines and control lines
+**3. Capacity in bytes**
 
-- **Address lines** identify the location to access.
-- **Data lines** carry the word being read or written.
-- **Read/write control** indicates the operation.
-- **Chip select/enable** activates the required memory device.
+\[
+4096/8=512\text{ bytes}
+\]
 
-The number of address lines determines how many locations can be selected. The data width determines how many bits are transferred as one word in a normal access.
+**Final answer:** 8 address lines, 4,096 bits and 512 bytes.
 
-### RAM and ROM
+### Question 2 — Foundational: identify memory technology
 
-- **RAM:** read/write memory used for data that may change during operation. In ordinary usage it is volatile, meaning its stored contents are lost when power is removed.
-- **ROM:** read-only memory in the basic model, used to retain fixed or pre-programmed information. Different ROM technologies have different programming and erasure properties.
+State the main difference between SRAM and DRAM. Give one typical use of each.
 
-### Decoder role in memory
+**Solution**
 
-A decoder activates one output corresponding to an input address. In a memory, address decoding selects the word or group of cells to be accessed. A k-to-2ᵏ decoder can select one of 2ᵏ outputs for each k-bit input code.
+SRAM stores each bit in a bistable circuit and does not require periodic refresh while power is supplied. It is fast and commonly used for processor cache.
 
-### Capacity questions: units matter
+DRAM stores each bit as charge in a capacitor. The charge leaks away, so the memory must be refreshed periodically. Its high density makes it suitable for main memory.
 
-- 1 byte = 8 bits.
-- 1 KiB = 1,024 bytes; 1 MiB = 1,024 KiB.
-- A notation such as 4K × 8 means 4K words, each 8 bits wide; it does not mean 4K bits total.
-- Always state whether a capacity is in bits, bytes, words or addresses.
+### Question 3 — Challenging: memory-chip expansion
+
+A designer must construct a \(8K\times8\) memory using \(2K\times8\) memory chips.
+
+1. How many chips are required?
+2. How many address lines does each chip have?
+3. How many address lines are required by the complete memory?
+4. How should the address lines be connected?
+
+**Solution**
+
+**1. Number of chips**
+
+\[
+\frac{8K}{2K}=4\text{ chips}
+\]
+
+**2. Address lines per chip**
+
+\[
+2K=2048=2^{11}
+\]
+
+Each chip needs 11 address lines.
+
+**3. Address lines for the complete memory**
+
+\[
+8K=8192=2^{13}
+\]
+
+The complete memory needs 13 address lines.
+
+**4. Connections**
+
+- Connect the lower 11 address bits to the address inputs of all four chips.
+- Use the two remaining high-order address bits as inputs to a 2-to-4 decoder.
+- Connect the four decoder outputs to the four chip-select inputs.
+- Share the eight data lines, ensuring that only the selected chip drives the output bus.
+
+**Final answer:** four chips, 11 address lines per chip, 13 address lines overall and a 2-to-4 chip-selection decoder.
+
+### Question 4 — Challenging: ROM design
+
+A combinational circuit has four input variables and three output functions. It is to be implemented using a ROM. Determine the minimum ROM organisation and the number of address combinations.
+
+**Solution**
+
+There are four input variables, so the number of possible input combinations is:
+
+\[
+2^4=16
+\]
+
+The ROM therefore needs 16 addressable words.
+
+There are three output functions, so each stored word must contain three bits.
+
+**Therefore, the minimum ROM organisation is:**
+
+\[
+\boxed{16\times3}
+\]
+
+**Final answer:** a \(16\times3\) ROM, with 16 address combinations and 3 output bits per word.
+
+### Question 5 — Challenging: distinguish PROM, PAL and PLA
+
+A digital designer needs a device with programmable product-term generation and programmable connections from those terms to the outputs. Which device is appropriate? Explain why it differs from a PAL and PROM.
+
+**Solution**
+
+The required device is a PLA.
+
+- A PLA has a programmable AND array, allowing the required product terms to be generated.
+- It also has a programmable OR array, allowing product terms to be connected flexibly to output functions.
+- A PAL has a programmable AND array but a fixed OR array.
+- A PROM has a fixed decoder/AND structure and a programmable OR structure.
+
+**Final answer:** PLA, because both its AND and OR arrays are programmable.
+
+## Common Examination Mistakes {#t12-common-mistakes}
+
+1. Confusing words with bits. A \(1K\times8\) memory contains 1K words, not 1K bits.
+2. Using the word width to calculate address lines. Address lines depend on the number of words.
+3. Forgetting to convert bits into bytes. Divide the total number of bits by 8.
+4. Confusing access time and cycle time. Access time concerns obtaining valid read data; cycle time concerns the minimum interval between operations.
+5. Assuming all control inputs are active-high. A bar over a signal name indicates active-low operation.
+6. Saying RAM always means volatile. Random access and volatility describe different properties.
+7. Saying DRAM does not retain data. DRAM retains data while powered and refreshed.
+8. Confusing SRAM and DRAM storage mechanisms. SRAM uses bistable circuits; DRAM uses capacitor charge.
+9. Confusing the decoder with the storage cells. The decoder selects a word; the cells store the bits.
+10. Mixing up PROM, PAL and PLA. Memorise which arrays are fixed and which are programmable.
+11. Assuming every FPGA uses blown fuses. FPGA configuration technologies differ.
+12. Forgetting chip selection when combining memory chips. Shared address lines alone do not select the correct chip.
+
+## Final Examination Checklist {#t12-checklist}
+
+**Before an examination, make sure you can:**
+
+- [ ] Define a memory unit, word, byte, address and memory capacity.
+- [ ] Calculate address lines from the number of words.
+- [ ] Calculate total capacity in bits and bytes.
+- [ ] Interpret memory organisations such as \(1K\times16\) and \(64K\times10\).
+- [ ] Explain memory read and write operations.
+- [ ] Distinguish access time from memory cycle time.
+- [ ] Compare SRAM and DRAM.
+- [ ] Distinguish volatile from non-volatile memory.
+- [ ] Explain the function of a binary memory cell and an address decoder.
+- [ ] Explain how a \(4\times4\) RAM is organised.
+- [ ] Explain coincident decoding and solve row/column address questions.
+- [ ] Explain DRAM address multiplexing, RAS and CAS.
+- [ ] Construct a larger memory from smaller chips.
+- [ ] Explain ROM organisation and implement a truth table using ROM.
+- [ ] Compare mask ROM, PROM, EPROM, EEPROM and flash.
+- [ ] Compare PROM, PAL and PLA.
+- [ ] Explain at a high level how an FPGA is configured.
+
+## Continuation Summary {#t12-continuation}
+
+- Course: IFT 211 — Digital Logic Design.
+- Topic completed: Topic 12 — Memory Units and Programmable Logic Devices.
+- Main source basis: supplied Topic 12 notes; Mano & Ciletti Sections 7.1–7.3 and 7.5; memory-address-decoding note; past-question references supplied by the user.
+- Lecturer material: no dedicated lecturer slides were identified in the supplied source description.
+- Original structure retained: introduction/PLDs, memory units, read/write, memory types, memory cells/decoding, ROM, combinational PLDs, revision summary and deep-study material.
+- Important clarifications included: random access is not the same as volatility; memory cycle time is not simply another name for write duration; real control-pin polarities vary; modern FPGA configuration is not universally fuse-based; binary and decimal memory units should not be confused.
+- Next step: continue with Topic 13 when its source notes are supplied. Do not assume files from this conversation are available in a different chat or account; provide the relevant notes and this continuation summary if continuing elsewhere.

@@ -19,12 +19,12 @@ For example, a traffic-light controller must remember whether it is currently co
 If a circuit uses \(n\) binary flip-flops, each flip-flop can store either 0 or 1. Therefore, the maximum number of different binary combinations is:
 
 \[
-N\_{\text{possible}}=2^n
+N_{\text{possible}}=2^n
 \]
 
 **Where:**
 
-- \(N\_{\text{possible}}\) = maximum number of binary states.
+- \(N_{\text{possible}}\) = maximum number of binary states.
 - \(n\) = number of flip-flops (state bits).
 
 **Examples:**

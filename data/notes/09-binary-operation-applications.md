@@ -382,7 +382,7 @@ Conceptual block diagram:
 For 12-bit input words, the distance can range from 0 to 12. Four output bits are sufficient because:
 
 \[
-12\_{10}=1100_2
+12_{10}=1100_2
 \]
 
 A 4-bit output can represent all values from 0 to 15.
@@ -629,11 +629,11 @@ A\oplus B\oplus C=\Sigma m(1,2,4,7)
 For three variables:
 
 \[
-F\_{\text{even}}=(A\oplus B\oplus C)'
+F_{\text{even}}=(A\oplus B\oplus C)'
 \]
 
 \[
-F\_{\text{even}}=\Sigma m(0,3,5,6)
+F_{\text{even}}=\Sigma m(0,3,5,6)
 \]
 
 **Important distinction:** “Odd function” does not mean a function with an odd number of input variables. It describes the number of 1s in an input combination for which the output is 1.
@@ -667,7 +667,7 @@ F=(A\oplus B)\oplus C
 To obtain the even function, complement the output:
 
 \[
-F\_{\text{even}}=(A\oplus B\oplus C)'
+F_{\text{even}}=(A\oplus B\oplus C)'
 \]
 
 This can be implemented by replacing the final XOR gate with an XNOR gate, or by placing an inverter after the XOR output.
@@ -750,7 +750,7 @@ For odd parity, the complete word must contain an odd number of 1s.
 The odd-parity bit is the complement of the even-parity bit:
 
 \[
-P\_{\text{odd}}=(x\oplus y\oplus z)'
+P_{\text{odd}}=(x\oplus y\oplus z)'
 \]
 
 **Example:** The data word 101101 contains four 1s. Four is even, so append a 1 to make the total number of 1s odd.
@@ -1022,19 +1022,19 @@ When the codeword is received, the receiver checks the same groups, this time in
 The check equations are:
 
 \[
-C1=b*1\oplus b_3\oplus b_5\oplus b_7\oplus b_9\oplus b*{11}
+C1=b_1\oplus b_3\oplus b_5\oplus b_7\oplus b_9\oplus b_{11}
 \]
 
 \[
-C2=b*2\oplus b_3\oplus b_6\oplus b_7\oplus b*{10}\oplus b\_{11}
+C2=b_2\oplus b_3\oplus b_6\oplus b_7\oplus b_{10}\oplus b_{11}
 \]
 
 \[
-C4=b*4\oplus b_5\oplus b_6\oplus b_7\oplus b*{12}
+C4=b_4\oplus b_5\oplus b_6\oplus b_7\oplus b_{12}
 \]
 
 \[
-C8=b*8\oplus b_9\oplus b*{10}\oplus b*{11}\oplus b*{12}
+C8=b_8\oplus b_9\oplus b_{10}\oplus b_{11}\oplus b_{12}
 \]
 
 For even parity:
@@ -1088,7 +1088,7 @@ C8C4C2C1=0101_2
 Convert to decimal:
 
 \[
-0101*2=5*{10}
+0101_2=5_{10}
 \]
 
 The syndrome identifies bit position 5.
@@ -1268,26 +1268,26 @@ The exact code used depends on the required balance between the number of extra 
 
 ### 6.1 Minimum Hamming distance
 
-> [!def] **Minimum Hamming distance, \(d\_{\min}\):** The smallest Hamming distance between any two distinct valid codewords in a code.
+> [!def] **Minimum Hamming distance, \(d_{\min}\):** The smallest Hamming distance between any two distinct valid codewords in a code.
 
 The minimum distance is important because it determines how many errors a code can detect or correct.
 
 ### 6.2 Error-detection formula
 
-A code with minimum Hamming distance \(d\_{\min}\) can detect up to:
+A code with minimum Hamming distance \(d_{\min}\) can detect up to:
 
 \[
-\boxed{d\_{\min}-1}
+\boxed{d_{\min}-1}
 \]
 
 errors.
 
 ### 6.3 Error-correction formula
 
-A code with minimum Hamming distance \(d\_{\min}\) can correct up to:
+A code with minimum Hamming distance \(d_{\min}\) can correct up to:
 
 \[
-\boxed{\left\lfloor\frac{d\_{\min}-1}{2}\right\rfloor}
+\boxed{\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor}
 \]
 
 errors.
@@ -1299,7 +1299,7 @@ The floor symbol means that any fractional result is rounded down to the nearest
 A code has:
 
 \[
-d\_{\min}=3
+d_{\min}=3
 \]
 
 **Detection capability**
@@ -1325,7 +1325,7 @@ It can correct up to 1 error.
 A code has:
 
 \[
-d\_{\min}=5
+d_{\min}=5
 \]
 
 **Detection capability**
@@ -1420,7 +1420,7 @@ E=A\oplus B\oplus C\oplus P
 Odd-parity generator:
 
 \[
-P\_{\text{odd}}=(A\oplus B\oplus C)'
+P_{\text{odd}}=(A\oplus B\oplus C)'
 \]
 
 ### 7.5 Hamming-code parity-bit requirement
@@ -1451,13 +1451,13 @@ Parity-bit positions:
 Maximum detectable errors:
 
 \[
-\boxed{d\_{\min}-1}
+\boxed{d_{\min}-1}
 \]
 
 Maximum correctable errors:
 
 \[
-\boxed{\left\lfloor\frac{d\_{\min}-1}{2}\right\rfloor}
+\boxed{\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor}
 \]
 
 ## 8. Exam-Style Questions and Worked Answers {#t9-exam}
@@ -1529,7 +1529,7 @@ For n = 8:
 **Question 8: A Hamming code produces syndrome 1011₂. Which bit position is indicated?**
 
 \[
-1011*2=11*{10}
+1011_2=11_{10}
 \]
 
 **Answer:** Bit position 11, assuming a single-bit error.
@@ -1584,7 +1584,7 @@ Answer key
 7. There are three 1s, so the odd-parity bit is 0.
 8. The word contains five 1s, which is odd. A parity error is detected.
 9. Four parity bits, because \(2^4=16\geq11+4+1=16\).
-10. \(1101*2=13*{10}\), so position 13 is indicated, assuming a single-bit error.
+10. \(1101_2=13_{10}\), so position 13 is indicated, assuming a single-bit error.
 11. It can detect up to 3 errors and correct up to 1 error.
 12. A parity bit can indicate that parity is wrong, but it does not identify which bit changed. It therefore cannot determine which bit to reverse.
 13. A data-bit position may have more than one 1 in its binary position number. It is therefore included in each parity group corresponding to those 1s.

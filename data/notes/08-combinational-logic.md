@@ -185,11 +185,11 @@ To avoid waiting for the ripple, a **carry look-ahead** adder computes all carri
 
 ### Worked derivation and calculation checks
 
-For a half adder, the sum is 1 in rows 01 and 10, hence \(S = A'B + AB' = A \oplus B\). Carry is 1 only in row 11, hence \(C = AB\). A full adder adds three one-bit values. Its sum is the parity of the three inputs: \(S = A \oplus B \oplus C*{in}\). Its carry is 1 when at least two inputs are 1: \(C*{out} = AB + AC*{in} + BC*{in} = AB + C\_{in}(A \oplus B)\).
+For a half adder, the sum is 1 in rows 01 and 10, hence \(S = A'B + AB' = A \oplus B\). Carry is 1 only in row 11, hence \(C = AB\). A full adder adds three one-bit values. Its sum is the parity of the three inputs: \(S = A \oplus B \oplus C_{in}\). Its carry is 1 when at least two inputs are 1: \(C_{out} = AB + AC_{in} + BC_{in} = AB + C_{in}(A \oplus B)\).
 
-> [!example] **Worked 4-bit addition:** \(1101*2 + 1011_2\). From LSB to MSB: bit 0 gives sum 0, carry 1; bit 1 gives sum 0, carry 1; bit 2 gives sum 0, carry 1; bit 3 gives sum 1, carry 1. Therefore the 5-bit result is \(11000_2 = 24*{10}\). Always include the final carry when the question asks for the complete unsigned result.
+> [!example] **Worked 4-bit addition:** \(1101_2 + 1011_2\). From LSB to MSB: bit 0 gives sum 0, carry 1; bit 1 gives sum 0, carry 1; bit 2 gives sum 0, carry 1; bit 3 gives sum 1, carry 1. Therefore the 5-bit result is \(11000_2 = 24_{10}\). Always include the final carry when the question asks for the complete unsigned result.
 
-For carry look-ahead, define \(G*i = A_iB_i\) and \(P_i = A_i \oplus B_i\). Then \(C*{i+1} = G_i + P_iC_i\). Expanding gives \(C_2 = G_1 + P_1G_0 + P_1P_0C_0\). The circuit reduces serial carry waiting, but larger look-ahead networks still have gate and wiring delays; do not claim delay is literally independent of word length.
+For carry look-ahead, define \(G_i = A_iB_i\) and \(P_i = A_i \oplus B_i\). Then \(C_{i+1} = G_i + P_iC_i\). Expanding gives \(C_2 = G_1 + P_1G_0 + P_1P_0C_0\). The circuit reduces serial carry waiting, but larger look-ahead networks still have gate and wiring delays; do not claim delay is literally independent of word length.
 
 ## Subtractors and the Adder–Subtractor {#t8-subtractors}
 
@@ -264,7 +264,7 @@ A single mode input **M** controls the operation:
 
 ### Worked subtraction and borrow interpretation
 
-For a half subtractor, \(D = X \oplus Y\) and \(B = X'Y\). Borrow occurs only for \(X = 0, Y = 1\), because the minuend bit cannot supply the required value without borrowing from the next higher position. For a full subtractor, \(D = X \oplus Y \oplus B*{in}\) and \(B*{out} = X'Y + X'B*{in} + YB*{in}\). The latter expression is 1 when the amount being subtracted exceeds X.
+For a half subtractor, \(D = X \oplus Y\) and \(B = X'Y\). Borrow occurs only for \(X = 0, Y = 1\), because the minuend bit cannot supply the required value without borrowing from the next higher position. For a full subtractor, \(D = X \oplus Y \oplus B_{in}\) and \(B_{out} = X'Y + X'B_{in} + YB_{in}\). The latter expression is 1 when the amount being subtracted exceeds X.
 
 > [!example] **Two's-complement example:** calculate \(0110_2 - 0011_2\) using four bits. Complement 0011 to obtain 1100; add 1 to obtain its two's complement 1101. Then \(0110 + 1101 = 1\,0011\). Discard the carry beyond four bits: result \(0011_2 = 3\). For signed arithmetic, separately check overflow; the discarded carry alone is not the signed-overflow test.
 
@@ -284,7 +284,7 @@ For a half subtractor, \(D = X \oplus Y\) and \(B = X'Y\). Borrow occurs only fo
 
 Each multiplier bit either selects a shifted copy of the multiplicand (if it is 1) or contributes an all-zero row (if it is 0). The rows are aligned by place value and added.
 
-> [!example] \(101*2 \times 011_2\): the partial products are 101 and 1010 (the third row is zero), so \(00101 + 01010 = 01111_2 = 15*{10}\).
+> [!example] \(101_2 \times 011_2\): the partial products are 101 and 1010 (the third row is zero), so \(00101 + 01010 = 01111_2 = 15_{10}\).
 
 For unsigned operands of J and K bits, the full product requires at most J + K bits. Do not confuse the number of AND gates used to generate partial products with the number of adders needed to combine them.
 
@@ -876,15 +876,15 @@ A combinational circuit has **no memory element** in its functional model. A seq
 
 **Answer:** \(Y = S'I_0 + SI_1\).
 
-> [!example] **Example 3 — Exam style: full-adder equations.** A full adder adds A, B and carry-in \(C\_{in}\).
+> [!example] **Example 3 — Exam style: full-adder equations.** A full adder adds A, B and carry-in \(C_{in}\).
 
 1. The Sum is 1 when an **odd** number of the three inputs are 1.
-2. Therefore \(S = A \oplus B \oplus C\_{in}\).
+2. Therefore \(S = A \oplus B \oplus C_{in}\).
 3. Carry-out is 1 when **at least two** inputs are 1.
-4. The pairwise expression is \(C*{out} = AB + AC*{in} + BC\_{in}\).
-5. Verify: for \(A = B = C\_{in} = 1\), Sum = 1 and Carry = 1, representing binary 11 (decimal 3).
+4. The pairwise expression is \(C_{out} = AB + AC_{in} + BC_{in}\).
+5. Verify: for \(A = B = C_{in} = 1\), Sum = 1 and Carry = 1, representing binary 11 (decimal 3).
 
-**Answer:** \(S = A \oplus B \oplus C*{in}\), \(C*{out} = AB + AC*{in} + BC*{in}\).
+**Answer:** \(S = A \oplus B \oplus C_{in}\), \(C_{out} = AB + AC_{in} + BC_{in}\).
 
 > [!example] **Example 4 — Exam style: determine a decoder output.** A 2-to-4 active-HIGH decoder has inputs A (MSB), B (LSB), and outputs \(Y_0\)–\(Y_3\). Which output is active for AB = 10?
 
@@ -961,33 +961,33 @@ A half-adder alone cannot perform the middle columns of a multi-bit addition whe
 
 ### 3. Full-adder: derive the carry expression
 
-A full-adder adds A, B and carry-in \(C\_{in}\). Its sum is the parity (odd/even) result of the three inputs:
+A full-adder adds A, B and carry-in \(C_{in}\). Its sum is the parity (odd/even) result of the three inputs:
 
 \[
-S = A \oplus B \oplus C\_{in}
+S = A \oplus B \oplus C_{in}
 \]
 
 The carry-out is 1 whenever at least two of the three inputs are 1. The three pairwise products express those cases:
 
 \[
-C*{out} = AB + AC*{in} + BC\_{in}
+C_{out} = AB + AC_{in} + BC_{in}
 \]
 
 An equivalent factored form is:
 
 \[
-C*{out} = AB + C*{in}(A \oplus B)
+C_{out} = AB + C_{in}(A \oplus B)
 \]
 
-> [!example] **Worked row:** for A = 1, B = 0, \(C*{in} = 1\), the total is 2. Therefore S = 0 and \(C*{out} = 1\). From the equations, \(S = 1 \oplus 0 \oplus 1 = 0\) and \(C\_{out} = (1)(0) + (1)(1) + (0)(1) = 1\).
+> [!example] **Worked row:** for A = 1, B = 0, \(C_{in} = 1\), the total is 2. Therefore S = 0 and \(C_{out} = 1\). From the equations, \(S = 1 \oplus 0 \oplus 1 = 0\) and \(C_{out} = (1)(0) + (1)(1) + (0)(1) = 1\).
 
 **Full-adder using two half-adders:**
 
 1. The first half-adder adds A and B: \(S_1 = A \oplus B\), \(C_1 = AB\).
-2. The second half-adder adds \(S*1\) and \(C*{in}\): \(S = S*1 \oplus C*{in}\), \(C*2 = S_1 C*{in}\).
-3. OR the two carry outputs: \(C\_{out} = C_1 + C_2\).
+2. The second half-adder adds \(S_1\) and \(C_{in}\): \(S = S_1 \oplus C_{in}\), \(C_2 = S_1 C_{in}\).
+3. OR the two carry outputs: \(C_{out} = C_1 + C_2\).
 
-Therefore \(C*{out} = AB + C*{in}(A \oplus B)\). The OR gate is necessary because either half-adder stage may generate the final carry.
+Therefore \(C_{out} = AB + C_{in}(A \oplus B)\). The OR gate is necessary because either half-adder stage may generate the final carry.
 
 ### 4. Four-bit ripple-carry addition, step by step
 
@@ -1002,7 +1002,7 @@ Add \(A = 1101_2\) and \(B = 1011_2\), with initial carry \(C_0 = 0\). Number bi
 
 Read the sum bits from most significant to least significant and place the final carry at the front: \(C_4S_3S_2S_1S_0 = 11000_2\). In decimal, 13 + 11 = 24, so the result is correct.
 
-> [!exam] **Important distinction:** the final carry-out indicates that the **unsigned** result needs an extra bit. In **signed two's-complement** arithmetic, overflow is not determined by the final carry alone; for a two's-complement adder, \(V = C*{in,MSB} \oplus C*{out,MSB}\).
+> [!exam] **Important distinction:** the final carry-out indicates that the **unsigned** result needs an extra bit. In **signed two's-complement** arithmetic, overflow is not determined by the final carry alone; for a two's-complement adder, \(V = C_{in,MSB} \oplus C_{out,MSB}\).
 
 ### 5. Carry look-ahead: expand the equations
 
@@ -1013,7 +1013,7 @@ G_i = A_iB_i, \qquad P_i = A_i \oplus B_i
 \]
 
 \[
-C\_{i+1} = G_i + P_iC_i, \qquad S_i = P_i \oplus C_i
+C_{i+1} = G_i + P_iC_i, \qquad S_i = P_i \oplus C_i
 \]
 
 Substitute the carry equation repeatedly to obtain carries directly from the inputs:
@@ -1049,19 +1049,19 @@ For a half-subtractor, calculate \(X - Y\):
 
 The difference is XOR: \(D = X \oplus Y\). Borrow occurs only when X = 0 and Y = 1: \(B = X'Y\).
 
-A full-subtractor also accepts borrow-in \(B\_{in}\):
+A full-subtractor also accepts borrow-in \(B_{in}\):
 
 \[
-D = X \oplus Y \oplus B\_{in}
+D = X \oplus Y \oplus B_{in}
 \]
 
 \[
-B*{out} = X'Y + (X \oplus Y)'B*{in}
+B_{out} = X'Y + (X \oplus Y)'B_{in}
 \]
 
-The second expression can also be written \(B*{out} = X'Y + X'B*{in} + YB\_{in}\). It is 1 when the amount being subtracted (Y plus the incoming borrow) is greater than X.
+The second expression can also be written \(B_{out} = X'Y + X'B_{in} + YB_{in}\). It is 1 when the amount being subtracted (Y plus the incoming borrow) is greater than X.
 
-> [!example] Let X = 0, Y = 1 and \(B*{in} = 1\). Then 0 − 1 − 1 = −2. In one-bit subtractor form, the difference bit is 0 and the borrow-out is 1. The equations give \(D = 0 \oplus 1 \oplus 1 = 0\) and \(B*{out} = 1 \cdot 1 + (0 \oplus 1)' \cdot 1 = 1 + 0 = 1\).
+> [!example] Let X = 0, Y = 1 and \(B_{in} = 1\). Then 0 − 1 − 1 = −2. In one-bit subtractor form, the difference bit is 0 and the borrow-out is 1. The equations give \(D = 0 \oplus 1 \oplus 1 = 0\) and \(B_{out} = 1 \cdot 1 + (0 \oplus 1)' \cdot 1 = 1 + 0 = 1\).
 
 ### 7. Two's-complement subtraction using an adder
 
@@ -1075,11 +1075,11 @@ For fixed-width binary arithmetic:
 Equivalently, use \(X - Y = X + Y' + 1\). In an adder-subtractor, the mode input M controls both the B-bit XOR gates and the initial carry-in:
 
 \[
-B_i^{\*} = B_i \oplus M, \qquad C_0 = M
+B_i^{*} = B_i \oplus M, \qquad C_0 = M
 \]
 
-- M = 0: \(B_i^{\*} = B_i\), \(C_0 = 0\), so the circuit calculates A + B.
-- M = 1: \(B_i^{\*} = B_i'\), \(C_0 = 1\), so the circuit calculates \(A + B' + 1 = A - B\).
+- M = 0: \(B_i^{*} = B_i\), \(C_0 = 0\), so the circuit calculates A + B.
+- M = 1: \(B_i^{*} = B_i'\), \(C_0 = 1\), so the circuit calculates \(A + B' + 1 = A - B\).
 
 > [!example] **Worked example:** calculate 12 − 5 using four bits.
 
@@ -1134,7 +1134,7 @@ For multi-bit numbers, compare the **most significant bits first**. If they diff
 
 Therefore A > B. In decimal, 22 > 19.
 
-For equality, every bit pair must match. If \(E*i = (A_i \oplus B_i)'\), then \((A = B) = E*{n-1}E\_{n-2}\cdots E_0\).
+For equality, every bit pair must match. If \(E_i = (A_i \oplus B_i)'\), then \((A = B) = E_{n-1}E_{n-2}\cdots E_0\).
 
 ### 10. Decoder: derive and use the outputs
 
@@ -1350,8 +1350,8 @@ A real logic gate does not respond instantaneously. When its input changes, the 
 
 Two commonly specified delays are:
 
-- \(t\_{PLH}\): propagation delay when the output changes from LOW to HIGH.
-- \(t\_{PHL}\): propagation delay when the output changes from HIGH to LOW.
+- \(t_{PLH}\): propagation delay when the output changes from LOW to HIGH.
+- \(t_{PHL}\): propagation delay when the output changes from HIGH to LOW.
 
 The exact values depend on the logic device, supply conditions, temperature and output loading.
 
@@ -1444,19 +1444,19 @@ Before accepting a combinational design, check the following:
 | ----------------------------------- | --------------------------------------------------------- |
 | Half-adder Sum                      | \(S = A \oplus B\)                                        |
 | Half-adder Carry                    | \(C = AB\)                                                |
-| Full-adder Sum                      | \(S = A \oplus B \oplus C\_{in}\)                         |
-| Full-adder Carry                    | \(C*{out} = AB + AC*{in} + BC\_{in}\)                     |
-| Full-adder Carry (factored)         | \(C*{out} = AB + C*{in}(A \oplus B)\)                     |
+| Full-adder Sum                      | \(S = A \oplus B \oplus C_{in}\)                         |
+| Full-adder Carry                    | \(C_{out} = AB + AC_{in} + BC_{in}\)                     |
+| Full-adder Carry (factored)         | \(C_{out} = AB + C_{in}(A \oplus B)\)                     |
 | Half-subtractor Difference          | \(D = X \oplus Y\)                                        |
 | Half-subtractor Borrow              | \(B = X'Y\)                                               |
-| Full-subtractor Difference          | \(D = X \oplus Y \oplus B\_{in}\)                         |
-| Full-subtractor Borrow              | \(B*{out} = X'Y + (X \oplus Y)'B*{in}\)                   |
-| Adder-subtractor B input            | \(B_i^\* = B_i \oplus M\)                                 |
+| Full-subtractor Difference          | \(D = X \oplus Y \oplus B_{in}\)                         |
+| Full-subtractor Borrow              | \(B_{out} = X'Y + (X \oplus Y)'B_{in}\)                   |
+| Adder-subtractor B input            | \(B_i^* = B_i \oplus M\)                                 |
 | Adder-subtractor initial carry      | \(C_0 = M\)                                               |
 | Two's-complement subtraction        | \(A - B = A + B' + 1\)                                    |
 | Carry generate                      | \(G_i = A_iB_i\)                                          |
 | Carry propagate                     | \(P_i = A_i \oplus B_i\)                                  |
-| Carry look-ahead relation           | \(C\_{i+1} = G_i + P_iC_i\)                               |
+| Carry look-ahead relation           | \(C_{i+1} = G_i + P_iC_i\)                               |
 | Carry look-ahead sum                | \(S_i = P_i \oplus C_i\)                                  |
 | 1-bit comparator greater            | \(A>B = AB'\)                                             |
 | 1-bit comparator equal              | \(A=B = (A \oplus B)'\)                                   |

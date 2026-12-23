@@ -1,0 +1,4 @@
+# Stop Prettier from reformatting the study notes.
+# It escapes characters inside LaTeX maths (e.g. C_{in} -> C*{in}), which breaks the formulas.
+data/notes/*.md
+data/textbook/*.md

@@ -619,7 +619,7 @@ The two-dimensional arrangement uses 64 decoder output terms (32 from each decod
 \]
 
 \[
-404\_{10}=0110010100_2
+404_{10}=0110010100_2
 \]
 
 **Split the address into two 5-bit groups:**
@@ -806,7 +806,7 @@ Therefore, a ROM can implement a combinational circuit:
 Each output can be written as a sum of minterms:
 
 \[
-F*i(I_0,I_1,\ldots,I*{k-1})=\Sigma m(\text{selected minterm indices})
+F_i(I_0,I_1,\ldots,I_{k-1})=\Sigma m(\text{selected minterm indices})
 \]
 
 **A ROM is therefore both:**
@@ -855,7 +855,7 @@ The largest 3-bit unsigned number is 7.
 **Since:**
 
 \[
-49\_{10}=110001_2
+49_{10}=110001_2
 \]
 
 six output bits are required to represent every possible square from 0 to 49.

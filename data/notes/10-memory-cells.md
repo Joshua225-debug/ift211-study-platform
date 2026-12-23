@@ -1542,21 +1542,21 @@ Each toggle flip-flop divides the frequency of its triggering signal by 2.
 For a counter driven by a clock of frequency \(f\):
 
 \[
-f\_{Q_0}=\frac{f}{2}
+f_{Q_0}=\frac{f}{2}
 \]
 
 \[
-f\_{Q_1}=\frac{f}{4}
+f_{Q_1}=\frac{f}{4}
 \]
 
 \[
-f\_{Q_2}=\frac{f}{8}
+f_{Q_2}=\frac{f}{8}
 \]
 
 For an n-stage binary ripple counter, the final stage output frequency is:
 
 \[
-\boxed{f*{\text{out}}=\frac{f*{\text{in}}}{2^n}}
+\boxed{f_{\text{out}}=\frac{f_{\text{in}}}{2^n}}
 \]
 
 This is why ripple counters can also be used as frequency dividers.
@@ -1574,27 +1574,27 @@ n=4
 **Step 2:** Use the frequency-divider formula.
 
 \[
-f*{\text{out}}=\frac{f*{\text{in}}}{2^n}
+f_{\text{out}}=\frac{f_{\text{in}}}{2^n}
 \]
 
 **Step 3:** Substitute.
 
 \[
-f\_{\text{out}}=\frac{1,000,000}{2^4}
+f_{\text{out}}=\frac{1,000,000}{2^4}
 \]
 
 \[
-f\_{\text{out}}=\frac{1,000,000}{16}
+f_{\text{out}}=\frac{1,000,000}{16}
 \]
 
 \[
-f\_{\text{out}}=62,500\,\text{Hz}
+f_{\text{out}}=62,500\,\text{Hz}
 \]
 
 **Answer:**
 
 \[
-\boxed{f\_{\text{out}}=62.5\,\text{kHz}}
+\boxed{f_{\text{out}}=62.5\,\text{kHz}}
 \]
 
 ### 7.7 Propagation Delay in Ripple Counters
@@ -1603,10 +1603,10 @@ The main disadvantage of a ripple counter is cumulative propagation delay.
 
 Each flip-flop must respond before its output can trigger the next stage. Therefore, a change may take several flip-flop delays to reach the most significant stage.
 
-If each stage has a clock-to-output propagation delay of \(t\_{pd}\), a simple worst-case estimate for an n-stage ripple chain is:
+If each stage has a clock-to-output propagation delay of \(t_{pd}\), a simple worst-case estimate for an n-stage ripple chain is:
 
 \[
-\boxed{t*{\text{ripple}}\approx n\,t*{pd}}
+\boxed{t_{\text{ripple}}\approx n\,t_{pd}}
 \]
 
 This is an approximate stage-delay calculation. Actual timing depends on the flip-flop specifications, loading, triggering arrangement and which output transition is being measured.
@@ -1618,23 +1618,23 @@ A 4-stage ripple counter uses flip-flops with a propagation delay of 3 ns per st
 **Step 1:** Identify the values.
 
 \[
-n=4,\quad t\_{pd}=3\,\text{ns}
+n=4,\quad t_{pd}=3\,\text{ns}
 \]
 
 **Step 2:** Apply the approximate delay formula.
 
 \[
-t*{\text{ripple}}\approx n\,t*{pd}
+t_{\text{ripple}}\approx n\,t_{pd}
 \]
 
 **Step 3:** Substitute.
 
 \[
-t\_{\text{ripple}}\approx4\times3
+t_{\text{ripple}}\approx4\times3
 \]
 
 \[
-\boxed{t\_{\text{ripple}}\approx12\,\text{ns}}
+\boxed{t_{\text{ripple}}\approx12\,\text{ns}}
 \]
 
 **Answer:** The approximate cumulative ripple delay is 12 ns.
@@ -1849,7 +1849,7 @@ For the common active-HIGH SR form, the forbidden input condition is S = R = 1.
 - n flip-flops provide \(2^n\) possible binary states.
 - Maximum unsigned binary count: \(2^n-1\).
 - Each toggle stage divides frequency by 2.
-- n-stage ripple-counter final-stage frequency: \(f\_{\text{in}}/2^n\).
+- n-stage ripple-counter final-stage frequency: \(f_{\text{in}}/2^n\).
 - Ripple delay is cumulative because the stages respond one after another.
 - Synchronous counters apply a common clock to all flip-flops.
 
@@ -1959,15 +1959,15 @@ When T = 1, the flip-flop toggles at every active clock edge. One complete outpu
 **Therefore:**
 
 \[
-f*{\text{out}}=\frac{f*{\text{in}}}{2}
+f_{\text{out}}=\frac{f_{\text{in}}}{2}
 \]
 
 \[
-f\_{\text{out}}=\frac{800}{2}
+f_{\text{out}}=\frac{800}{2}
 \]
 
 \[
-\boxed{f\_{\text{out}}=400\,\text{Hz}}
+\boxed{f_{\text{out}}=400\,\text{Hz}}
 \]
 
 ### 6. Worked Example — Tracing a Shift Register
@@ -2001,11 +2001,11 @@ N=2^6=64
 **Step 2:** Maximum count
 
 \[
-C\_{\max}=2^n-1
+C_{\max}=2^n-1
 \]
 
 \[
-C\_{\max}=64-1=63
+C_{\max}=64-1=63
 \]
 
 **Answer:**
@@ -2043,21 +2043,21 @@ n=5
 **Step 2:** Apply the frequency-divider relationship.
 
 \[
-f*{\text{out}}=\frac{f*{\text{in}}}{2^n}
+f_{\text{out}}=\frac{f_{\text{in}}}{2^n}
 \]
 
 **Step 3:** Substitute.
 
 \[
-f\_{\text{out}}=\frac{3.2\,\text{MHz}}{2^5}
+f_{\text{out}}=\frac{3.2\,\text{MHz}}{2^5}
 \]
 
 \[
-f\_{\text{out}}=\frac{3.2}{32}\,\text{MHz}
+f_{\text{out}}=\frac{3.2}{32}\,\text{MHz}
 \]
 
 \[
-\boxed{f\_{\text{out}}=0.1\,\text{MHz}=100\,\text{kHz}}
+\boxed{f_{\text{out}}=0.1\,\text{MHz}=100\,\text{kHz}}
 \]
 
 ### 10. Worked Example — Maximum Ripple Delay
@@ -2065,15 +2065,15 @@ f\_{\text{out}}=\frac{3.2}{32}\,\text{MHz}
 **Question:** A 5-stage ripple counter uses flip-flops with a propagation delay of 2.5 ns per stage. Estimate the cumulative ripple delay.
 
 \[
-t*{\text{ripple}}\approx n\,t*{pd}
+t_{\text{ripple}}\approx n\,t_{pd}
 \]
 
 \[
-t\_{\text{ripple}}\approx5\times2.5\,\text{ns}
+t_{\text{ripple}}\approx5\times2.5\,\text{ns}
 \]
 
 \[
-\boxed{t\_{\text{ripple}}\approx12.5\,\text{ns}}
+\boxed{t_{\text{ripple}}\approx12.5\,\text{ns}}
 \]
 
 This is an approximate cumulative delay. A full timing analysis should use the actual clock-to-output and loading specifications of the selected flip-flops.
@@ -2589,19 +2589,19 @@ A 6-stage ripple counter receives a 12.8 MHz clock. Calculate the output frequen
 **Solution**
 
 \[
-f*{\text{out}}=\frac{f*{\text{in}}}{2^n}
+f_{\text{out}}=\frac{f_{\text{in}}}{2^n}
 \]
 
 \[
-f\_{\text{out}}=\frac{12.8\,\text{MHz}}{2^6}
+f_{\text{out}}=\frac{12.8\,\text{MHz}}{2^6}
 \]
 
 \[
-f\_{\text{out}}=\frac{12.8}{64}\,\text{MHz}
+f_{\text{out}}=\frac{12.8}{64}\,\text{MHz}
 \]
 
 \[
-\boxed{f\_{\text{out}}=0.2\,\text{MHz}=200\,\text{kHz}}
+\boxed{f_{\text{out}}=0.2\,\text{MHz}=200\,\text{kHz}}
 \]
 
 **Question 5 — Challenge calculation (10 marks)**
@@ -2611,15 +2611,15 @@ A 5-stage ripple counter uses flip-flops with a propagation delay of 4 ns per st
 **Solution**
 
 \[
-t*{\text{ripple}}\approx n\,t*{pd}
+t_{\text{ripple}}\approx n\,t_{pd}
 \]
 
 \[
-t\_{\text{ripple}}\approx5\times4\,\text{ns}
+t_{\text{ripple}}\approx5\times4\,\text{ns}
 \]
 
 \[
-\boxed{t\_{\text{ripple}}\approx20\,\text{ns}}
+\boxed{t_{\text{ripple}}\approx20\,\text{ns}}
 \]
 
 The later stages cannot respond until the triggering transition has propagated through earlier stages. If another clock event occurs before the counter has settled, downstream logic may read an incorrect intermediate state. This limits the maximum reliable operating frequency.

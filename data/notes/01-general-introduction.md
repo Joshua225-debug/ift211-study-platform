@@ -343,7 +343,7 @@ Examples:
 For example:
 
 \[
-25\_{10}=11001_2
+25_{10}=11001_2
 \]
 
 But the BCD representation of 25 is:
@@ -405,13 +405,13 @@ Each binary digit is multiplied by its corresponding power of 2.
 \]
 
 \[
-=7\_{10}
+=7_{10}
 \]
 
 **Answer:**
 
 \[
-0111*2=7*{10}
+0111_2=7_{10}
 \]
 
 - Groups of bits can also be made to represent **discrete symbols that are not numbers** (letters, special symbols, etc.), which are then used to build the system in digital format.
@@ -1030,7 +1030,7 @@ The binary number system is important because digital circuits operate using two
 For example:
 
 \[
-1010*2=10*{10}
+1010_2=10_{10}
 \]
 
 **2. Binary codes**
@@ -1231,18 +1231,18 @@ For example:
 The minimum theoretical sampling condition is:
 
 \[
-f*s>2f*{\max}
+f_s>2f_{\max}
 \]
 
 Where:
 
 - \(f_s\) = sampling frequency.
-- \(f\_{\max}\) = highest frequency contained in the signal.
+- \(f_{\max}\) = highest frequency contained in the signal.
 
 The quantity:
 
 \[
-2f\_{\max}
+2f_{\max}
 \]
 
 is called the Nyquist rate.
@@ -1344,13 +1344,13 @@ A signal contains frequency components up to 4 kHz. Does a sampling rate of 6 kH
 **Step 1: Identify the highest signal frequency.**
 
 \[
-f\_{\max}=4\text{ kHz}
+f_{\max}=4\text{ kHz}
 \]
 
 **Step 2: Calculate the Nyquist rate.**
 
 \[
-f*N=2f*{\max}
+f_N=2f_{\max}
 \]
 
 \[
@@ -1856,13 +1856,13 @@ A signal contains frequency components up to 4 kHz. Does a sampling rate of 6 kH
 1. Highest signal frequency:
 
 \[
-f\_{\max}=4\text{ kHz}
+f_{\max}=4\text{ kHz}
 \]
 
 2. Minimum theoretical rate must be greater than:
 
 \[
-2f\_{\max}
+2f_{\max}
 \]
 
 3. Calculate:
