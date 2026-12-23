@@ -1,0 +1,275 @@
+{
+  "course": {
+    "code": "IFT 211",
+    "title": "Digital Logic Design",
+    "outlineTitle": "IFT211 (Digital Logic and Design)",
+    "institution": "University of Lagos – Faculty of Computing and Informatics, Department of Computer Science",
+    "credits": 3,
+    "session": "2025/2026 First Semester",
+    "formerCode": "CSC 313 / CSC303 (Analysis and Design of Digital Systems) – the older past questions use this code",
+    "lecturers": [
+      "Dr. E. Fasina (class recording)",
+      "Dr. Alamu F.O. (Boolean Algebra and Standard Formats slides)"
+    ],
+    "textbook": "M. Morris Mano & Michael D. Ciletti, Digital Design – With an Introduction to the Verilog HDL, 5th edition",
+    "overview": "IFT 211 introduces how digital computers represent and process information: number systems and codes, binary arithmetic, logic gates, Boolean algebra, standard expression forms, Karnaugh-map minimisation, combinational circuits (adders, decoders, multiplexers…), memory cells and state machines, memory organisation and hierarchy, and serial communication basics.",
+    "outlineSource": "SLIDES/01 - Course Outline.docx and SLIDES/IFT 211 COURSE OUTLINE.docx (identical lists). The official outline lists topics only – it gives no subtopics. The sections inside each topic on this site come from the lecture materials and the textbook."
+  },
+  "topics": [
+    {
+      "id": "t1",
+      "number": 1,
+      "title": "General Introduction",
+      "file": "data/notes/01-general-introduction.md",
+      "coverage": "full",
+      "materials": [
+        "Class 1 recording (Dr. E. Fasina)",
+        "Mano Section 1.1"
+      ],
+      "textbookFile": "data/textbook/01-general-introduction.md",
+      "textbookSections": [
+        "1.1",
+        "1.8"
+      ]
+    },
+    {
+      "id": "t2",
+      "number": 2,
+      "title": "Numbering Systems",
+      "file": "data/notes/02-numbering-systems.md",
+      "coverage": "full",
+      "materials": [
+        "Class 1 recording",
+        "Mano Sections 1.2–1.4, 1.7",
+        "Topic note: Decimal to Gray Code Conversion"
+      ],
+      "textbookFile": "data/textbook/02-numbering-systems.md",
+      "textbookSections": [
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.7"
+      ]
+    },
+    {
+      "id": "t3",
+      "number": 3,
+      "title": "Binary Math and Signed Representations",
+      "file": "data/notes/03-binary-math-signed.md",
+      "coverage": "full",
+      "materials": [
+        "Class 1 recording (complements worked in class)",
+        "Mano Sections 1.5–1.6",
+        "Combinational Circuits Note Three (binary subtraction)"
+      ],
+      "textbookFile": "data/textbook/03-binary-math-signed.md",
+      "textbookSections": [
+        "1.5",
+        "1.6"
+      ]
+    },
+    {
+      "id": "t4",
+      "number": 4,
+      "title": "Logic Functions and Gates",
+      "file": "data/notes/04-logic-functions-gates.md",
+      "coverage": "full",
+      "materials": [
+        "Topic notes on Boolean algebra and logic gates",
+        "Dr. Alamu's Boolean Algebra slides",
+        "Unit II notes (unit2.pdf)",
+        "Mano Sections 1.9, 2.8"
+      ],
+      "textbookFile": "data/textbook/04-logic-functions-gates.md",
+      "textbookSections": [
+        "1.9",
+        "2.7",
+        "2.8",
+        "2.9"
+      ]
+    },
+    {
+      "id": "t5",
+      "number": 5,
+      "title": "Boolean Algebra",
+      "file": "data/notes/05-boolean-algebra.md",
+      "coverage": "full",
+      "materials": [
+        "Dr. Alamu's Boolean Algebra slides (file named '06 - Lecture 05')",
+        "Topic notes",
+        "Mano Sections 2.2–2.5"
+      ],
+      "textbookFile": "data/textbook/05-boolean-algebra.md",
+      "textbookSections": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5"
+      ]
+    },
+    {
+      "id": "t6",
+      "number": 6,
+      "title": "Standard Boolean Expression Formats",
+      "file": "data/notes/06-standard-boolean-formats.md",
+      "coverage": "full",
+      "materials": [
+        "Dr. Alamu's Standard Boolean Expression Formats slides (file named '07 - Lecture 06')",
+        "Topic note: Definitions of SOP and POS",
+        "Mano Sections 2.6–2.7"
+      ],
+      "textbookFile": "data/textbook/06-standard-boolean-formats.md",
+      "textbookSections": [
+        "2.6"
+      ]
+    },
+    {
+      "id": "t7",
+      "number": 7,
+      "title": "Karnaugh Maps",
+      "file": "data/notes/07-karnaugh-maps.md",
+      "coverage": "full",
+      "materials": [
+        "K-Map Lecture One slides (two copies)",
+        "Karnaugh Maps Guide PDF",
+        "Topic notes on K-maps and Quine–McCluskey",
+        "Mano Chapter 3"
+      ],
+      "textbookFile": "data/textbook/07-karnaugh-maps.md",
+      "textbookSections": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7"
+      ]
+    },
+    {
+      "id": "t8",
+      "number": 8,
+      "title": "Combinational Logic Applications",
+      "file": "data/notes/08-combinational-logic.md",
+      "coverage": "full",
+      "materials": [
+        "Combinational Logic Circuits Notes One, Two and Three",
+        "IC Reference",
+        "Topic notes on adders, MUX and combinational design",
+        "Mano Chapter 4"
+      ],
+      "textbookFile": "data/textbook/08-combinational-logic.md",
+      "textbookSections": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6",
+        "4.7",
+        "4.8",
+        "4.9",
+        "4.10",
+        "4.11"
+      ]
+    },
+    {
+      "id": "t9",
+      "number": 9,
+      "title": "Binary Operation Applications",
+      "file": "data/notes/09-binary-operation-applications.md",
+      "coverage": "partial",
+      "materials": [
+        "No lecture material – built from Mano Sections 1.7, 3.8–3.9, 7.4 and past questions"
+      ],
+      "textbookFile": "data/textbook/09-binary-operation-applications.md",
+      "textbookSections": [
+        "3.8",
+        "7.4"
+      ]
+    },
+    {
+      "id": "t10",
+      "number": 10,
+      "title": "Memory Cells",
+      "file": "data/notes/10-memory-cells.md",
+      "coverage": "full",
+      "materials": [
+        "Topic notes on flip-flops, sequential logic, JK flip-flop design, asynchronous counter",
+        "Mano Chapters 5–6"
+      ],
+      "textbookFile": "data/textbook/10-memory-cells.md",
+      "textbookSections": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "6.1",
+        "6.2",
+        "6.3"
+      ]
+    },
+    {
+      "id": "t11",
+      "number": 11,
+      "title": "State Machines",
+      "file": "data/notes/11-state-machines.md",
+      "coverage": "full",
+      "materials": [
+        "Topic notes on sequential circuits and T flip-flop circuits",
+        "Mano Sections 5.5, 5.7, 5.8",
+        "Past questions"
+      ],
+      "textbookFile": "data/textbook/11-state-machines.md",
+      "textbookSections": [
+        "5.5",
+        "5.7",
+        "5.8",
+        "6.4",
+        "6.5"
+      ]
+    },
+    {
+      "id": "t12",
+      "number": 12,
+      "title": "Memory Organization",
+      "file": "data/notes/12-memory-organization.md",
+      "coverage": "partial",
+      "materials": [
+        "No lecture slides – built from Mano Sections 7.1–7.3, 7.5 and the 2016/2017 memory questions"
+      ],
+      "textbookFile": "data/textbook/12-memory-organization.md",
+      "textbookSections": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.5"
+      ]
+    },
+    {
+      "id": "t13",
+      "number": 13,
+      "title": "Memory Hierarchy",
+      "file": "data/notes/13-memory-hierarchy.md",
+      "coverage": "none",
+      "materials": [
+        "Nothing in the uploads – short standard explanation only, clearly marked"
+      ],
+      "textbookFile": "data/textbook/13-memory-hierarchy.md",
+      "textbookSections": []
+    },
+    {
+      "id": "t14",
+      "number": 14,
+      "title": "Serial Protocol Basics",
+      "file": "data/notes/14-serial-protocol-basics.md",
+      "coverage": "none",
+      "materials": [
+        "Nothing in the uploads – short standard explanation only, clearly marked"
+      ],
+      "textbookFile": "data/textbook/14-serial-protocol-basics.md",
+      "textbookSections": []
+    }
+  ]
+}

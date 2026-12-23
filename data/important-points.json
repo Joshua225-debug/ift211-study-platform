@@ -1,0 +1,575 @@
+{
+ "t1": [
+  {
+   "type": "definition",
+   "title": "Digital system",
+   "text": "A system that manipulates discrete elements of information represented internally in binary form."
+  },
+  {
+   "type": "term",
+   "title": "Bit",
+   "text": "A binary digit – 0 or 1."
+  },
+  {
+   "type": "term",
+   "title": "ADC",
+   "text": "Analog-to-digital converter: forms a digital (discrete) representation of an analog (continuous) quantity."
+  },
+  {
+   "type": "concept",
+   "title": "Parts of a digital computer",
+   "text": "Memory unit, CPU, input unit, output unit (plus a communication unit)."
+  },
+  {
+   "type": "memorise",
+   "title": "Why digital circuits",
+   "text": "Programmable, low cost (IC technology), fast, reliable (error-correcting codes), modular."
+  },
+  {
+   "type": "term",
+   "title": "HDL",
+   "text": "Hardware Description Language – describes circuits in text for simulation and synthesis."
+  },
+  {
+   "type": "tip",
+   "title": "Sampling rate (examined 2025/2026)",
+   "text": "Samples per second (Hz); fₛ = 1/T. Draw time on x, amplitude on y, with sample lines at equal intervals T. (Not in the uploaded notes – extra.)"
+  }
+ ],
+ "t2": [
+  {
+   "type": "formula",
+   "title": "Base-r to decimal",
+   "text": "Σ aⱼ·rʲ – expand by powers of the base and add."
+  },
+  {
+   "type": "tip",
+   "title": "Decimal to base-r",
+   "text": "Integer part: repeated division, read remainders bottom-up. Fraction: repeated multiplication, read integers top-down."
+  },
+  {
+   "type": "memorise",
+   "title": "Octal/hex groups",
+   "text": "1 octal digit = 3 bits; 1 hex digit = 4 bits; group from the binary point outwards."
+  },
+  {
+   "type": "memorise",
+   "title": "Powers of two",
+   "text": "2¹⁰ = 1K = 1024, 2²⁰ = 1M, 2³⁰ = 1G; 1 byte = 8 bits; n address bits → 2ⁿ locations."
+  },
+  {
+   "type": "definition",
+   "title": "BCD",
+   "text": "Each decimal digit coded separately in 4 bits (8421); 1010–1111 are invalid."
+  },
+  {
+   "type": "definition",
+   "title": "Gray code",
+   "text": "Successive values differ in exactly one bit."
+  },
+  {
+   "type": "formula",
+   "title": "Binary → Gray",
+   "text": "G(MSB) = B(MSB); Gᵢ = Bᵢ ⊕ Bᵢ₊₁."
+  },
+  {
+   "type": "formula",
+   "title": "Gray → Binary",
+   "text": "B(MSB) = G(MSB); Bᵢ = Bᵢ₊₁ ⊕ Gᵢ."
+  },
+  {
+   "type": "definition",
+   "title": "ASCII",
+   "text": "7-bit character code (128 characters)."
+  },
+  {
+   "type": "memorise",
+   "title": "Examined values",
+   "text": "368₁₀ = 101110000₂; 65₁₀ = 1000001₂ = 101₈ = 41₁₆; Gray of 9 = 1101; largest 2-byte BCD = 9999."
+  }
+ ],
+ "t3": [
+  {
+   "type": "formula",
+   "title": "(r−1)'s complement",
+   "text": "(rⁿ − 1) − N: subtract each digit from r − 1 (1's complement = flip bits)."
+  },
+  {
+   "type": "formula",
+   "title": "r's complement",
+   "text": "rⁿ − N = (r−1)'s complement + 1 (2's complement = flip bits + 1)."
+  },
+  {
+   "type": "tip",
+   "title": "2's complement shortcut",
+   "text": "Copy bits from the right up to and including the first 1, then flip the rest."
+  },
+  {
+   "type": "concept",
+   "title": "Subtraction with r's complement",
+   "text": "M + r's comp(N): end carry → discard (positive); no carry → negative, take r's complement of the sum."
+  },
+  {
+   "type": "concept",
+   "title": "End-around carry",
+   "text": "With (r−1)'s complement, add the end carry back to the LSB."
+  },
+  {
+   "type": "classification",
+   "title": "Signed representations",
+   "text": "Signed-magnitude, signed 1's complement, signed 2's complement (only one zero; used in computers)."
+  },
+  {
+   "type": "formula",
+   "title": "n-bit 2's complement range",
+   "text": "−2ⁿ⁻¹ to +(2ⁿ⁻¹ − 1); 4 bits: −8 to +7."
+  },
+  {
+   "type": "definition",
+   "title": "Overflow",
+   "text": "Result of two n-bit numbers needs n + 1 bits; detect with carry into sign bit ≠ carry out (V = C₃ ⊕ C₄)."
+  },
+  {
+   "type": "memorise",
+   "title": "Class examples (Dr. Fasina)",
+   "text": "9's comp of 456 = 543; 10's comp = 544; 6's comp of 4456₇ = 2210₇; 345 − 123 via 10's comp = 222."
+  },
+  {
+   "type": "memorise",
+   "title": "2026 exam values",
+   "text": "2's complement: 6A3D → 95C3, 92F0 → 6D10, FFFF → 0001."
+  }
+ ],
+ "t4": [
+  {
+   "type": "definition",
+   "title": "Logic gate",
+   "text": "An electronic circuit that performs a logical operation on one or more binary inputs and produces one binary output."
+  },
+  {
+   "type": "memorise",
+   "title": "Gate rules",
+   "text": "AND: 1 only if all 1. OR: 0 only if all 0. NAND: 0 only if all 1. NOR: 1 only if all 0. XOR: 1 if inputs differ. XNOR: 1 if inputs equal."
+  },
+  {
+   "type": "formula",
+   "title": "XOR / XNOR",
+   "text": "A ⊕ B = A'B + AB'; (A ⊕ B)' = A'B' + AB."
+  },
+  {
+   "type": "definition",
+   "title": "Universal gate",
+   "text": "NAND or NOR – any function can be built from one type alone."
+  },
+  {
+   "type": "concept",
+   "title": "Precedence",
+   "text": "Parentheses → NOT → AND → OR; a bar over an expression acts like brackets."
+  },
+  {
+   "type": "concept",
+   "title": "Sum / product terms",
+   "text": "A sum term is 0 only if every literal is 0; a product term is 1 only if every literal is 1."
+  },
+  {
+   "type": "memorise",
+   "title": "Truth table rows",
+   "text": "n inputs → 2ⁿ rows."
+  },
+  {
+   "type": "tip",
+   "title": "Circuit analysis",
+   "text": "Label every gate output and work from inputs to output; then simplify."
+  }
+ ],
+ "t5": [
+  {
+   "type": "definition",
+   "title": "Boolean algebra",
+   "text": "Algebra of binary variables and logic operations used to describe and simplify digital circuits."
+  },
+  {
+   "type": "classification",
+   "title": "Fundamental laws",
+   "text": "Commutative, associative, distributive (A + BC = (A + B)(A + C) also holds)."
+  },
+  {
+   "type": "memorise",
+   "title": "OR / AND rules",
+   "text": "A+0=A, A+1=1, A+A=A, A+A'=1; A·0=0, A·1=A, A·A=A, A·A'=0; (A')'=A."
+  },
+  {
+   "type": "memorise",
+   "title": "XOR rules",
+   "text": "A⊕0=A, A⊕1=A', A⊕A=0, A⊕A'=1."
+  },
+  {
+   "type": "formula",
+   "title": "Absorption & related",
+   "text": "A + AB = A; A(A + B) = A; A + A'B = A + B; (A + B)(A + C) = A + BC."
+  },
+  {
+   "type": "formula",
+   "title": "De Morgan",
+   "text": "(AB)' = A' + B'; (A + B)' = A'B'. Apply to the lowest-precedence operator first."
+  },
+  {
+   "type": "definition",
+   "title": "Duality principle",
+   "text": "Swap AND/OR and swap 1s/0s – the dual of a valid identity is also valid."
+  },
+  {
+   "type": "concept",
+   "title": "Complement of a function",
+   "text": "Take the dual and complement each literal (or apply De Morgan)."
+  },
+  {
+   "type": "tip",
+   "title": "Proofs",
+   "text": "Give the law used at every step; a truth table is also a valid proof."
+  }
+ ],
+ "t6": [
+  {
+   "type": "definition",
+   "title": "SOP",
+   "text": "OR of AND (product) terms; no bracket groups, no bar over more than one variable."
+  },
+  {
+   "type": "definition",
+   "title": "POS",
+   "text": "AND of OR (sum) terms."
+  },
+  {
+   "type": "concept",
+   "title": "Two-level logic",
+   "text": "SOP and POS pass every signal through exactly two gate levels (plus inverters) – fastest, predictable."
+  },
+  {
+   "type": "tip",
+   "title": "Truth table → SOP",
+   "text": "Use rows with output 1; a 0 input appears complemented."
+  },
+  {
+   "type": "tip",
+   "title": "Truth table → POS",
+   "text": "Use rows with output 0; a 1 input appears complemented."
+  },
+  {
+   "type": "definition",
+   "title": "Minterm / maxterm",
+   "text": "A product (sum) containing every variable once; 1 (0) for exactly one input row; Mⱼ = mⱼ'."
+  },
+  {
+   "type": "concept",
+   "title": "Canonical forms",
+   "text": "Σ of minterms or Π of maxterms; the two index lists are complementary."
+  },
+  {
+   "type": "tip",
+   "title": "Expanding a term",
+   "text": "Multiply by (x + x') for each missing variable."
+  }
+ ],
+ "t7": [
+  {
+   "type": "definition",
+   "title": "Karnaugh map",
+   "text": "A pictorial method used to minimise Boolean expressions without Boolean algebra theorems."
+  },
+  {
+   "type": "memorise",
+   "title": "Gray order",
+   "text": "Rows/columns labelled 00, 01, 11, 10; edges wrap around; corners of a 4-variable map are adjacent."
+  },
+  {
+   "type": "tip",
+   "title": "Grouping",
+   "text": "Rectangles of 1, 2, 4, 8, 16; as large as possible; as few as possible; overlaps allowed."
+  },
+  {
+   "type": "concept",
+   "title": "Reading a group",
+   "text": "Variables that change drop out; constant 1 → plain, constant 0 → complemented (SOP)."
+  },
+  {
+   "type": "tip",
+   "title": "POS from K-map",
+   "text": "Group the 0s; complement each constant variable and OR them. POS of F = (SOP of F')'."
+  },
+  {
+   "type": "definition",
+   "title": "Don't-care",
+   "text": "Input combination whose output does not matter (X); treat as 1 only if it enlarges a group."
+  },
+  {
+   "type": "definition",
+   "title": "Prime implicant",
+   "text": "A group that cannot be made larger."
+  },
+  {
+   "type": "definition",
+   "title": "Essential prime implicant",
+   "text": "A prime implicant that alone covers some minterm; must be in the answer."
+  },
+  {
+   "type": "concept",
+   "title": "Quine–McCluskey",
+   "text": "Group by number of 1s → combine terms differing in one bit → PI chart → EPIs → minimal cover."
+  },
+  {
+   "type": "memorise",
+   "title": "Lecture examples",
+   "text": "Σ(1,3,6,7) = A'C + AB; Σ(0,2,5,7,8,10,13,15) = QS + Q'S'; Π(0,3,6,7) = (A'+B')(B'+C')(A+B+C)."
+  }
+ ],
+ "t8": [
+  {
+   "type": "definition",
+   "title": "Combinational circuit",
+   "text": "Memoryless circuit whose outputs depend only on the present inputs (no feedback)."
+  },
+  {
+   "type": "concept",
+   "title": "Design procedure",
+   "text": "Inputs/outputs → truth table → simplified functions → logic diagram."
+  },
+  {
+   "type": "formula",
+   "title": "Half adder",
+   "text": "S = A ⊕ B, C = AB."
+  },
+  {
+   "type": "formula",
+   "title": "Full adder",
+   "text": "S = A ⊕ B ⊕ Cᵢₙ; Cₒᵤₜ = AB + Cᵢₙ(A ⊕ B) = 2 half adders + OR."
+  },
+  {
+   "type": "formula",
+   "title": "Half / full subtractor",
+   "text": "D = X ⊕ Y, B = X'Y; full: D = X ⊕ Y ⊕ Bᵢₙ."
+  },
+  {
+   "type": "concept",
+   "title": "Adder–subtractor",
+   "text": "B bits XOR M; M = C₀; M = 1 subtracts; V = C₃ ⊕ C₄."
+  },
+  {
+   "type": "formula",
+   "title": "Carry look-ahead",
+   "text": "Gᵢ = AᵢBᵢ, Pᵢ = Aᵢ ⊕ Bᵢ, Cᵢ₊₁ = Gᵢ + PᵢCᵢ, Sᵢ = Pᵢ ⊕ Cᵢ."
+  },
+  {
+   "type": "formula",
+   "title": "Multiplier",
+   "text": "J × K AND gates, (J − 1) K-bit adders, J + K product bits."
+  },
+  {
+   "type": "formula",
+   "title": "Comparator",
+   "text": "A>B = AB', A<B = A'B, A=B = (A ⊕ B)'."
+  },
+  {
+   "type": "definition",
+   "title": "Decoder",
+   "text": "n inputs → 2ⁿ outputs, one active (each a minterm); + OR gates implements any function."
+  },
+  {
+   "type": "definition",
+   "title": "Encoder / priority encoder",
+   "text": "2ⁿ inputs → n outputs; priority encoder outputs the highest-priority active input; V = any input active."
+  },
+  {
+   "type": "definition",
+   "title": "Multiplexer",
+   "text": "Selects one of 2ⁿ inputs using n select lines; implements any function of n + 1 variables."
+  },
+  {
+   "type": "definition",
+   "title": "Demultiplexer",
+   "text": "One input to one of 2ⁿ outputs; a decoder with enable acts as a DEMUX."
+  },
+  {
+   "type": "classification",
+   "title": "7-segment displays",
+   "text": "Common cathode: segments ON with 1. Common anode: segments ON with 0 (7447 driver)."
+  },
+  {
+   "type": "memorise",
+   "title": "ICs",
+   "text": "74151 8:1 MUX, 74153 dual 4:1, 74157 quad 2:1, 74138 3-to-8 decoder, 74148 8-to-3 priority encoder, 7447 BCD-to-7-seg, 74LS83/283 4-bit adder, 74LS85 4-bit comparator."
+  }
+ ],
+ "t9": [
+  {
+   "type": "definition",
+   "title": "Mask",
+   "text": "Bit pattern used with AND (clear), OR (set) or XOR (toggle) to change selected bits. (Extra – not in uploads.)"
+  },
+  {
+   "type": "definition",
+   "title": "Hamming distance",
+   "text": "Number of bit positions in which two words differ (count the 1s of a ⊕ b)."
+  },
+  {
+   "type": "definition",
+   "title": "Parity bit",
+   "text": "Extra bit making the number of 1s even or odd; detects (not corrects) single-bit errors."
+  },
+  {
+   "type": "formula",
+   "title": "Even parity generator",
+   "text": "P = x ⊕ y ⊕ z; checker C = x ⊕ y ⊕ z ⊕ P (0 = no error)."
+  },
+  {
+   "type": "concept",
+   "title": "Hamming code",
+   "text": "Parity bits at positions 1, 2, 4, 8…; syndrome gives the error position; 2ᵏ − 1 ≥ n + k."
+  }
+ ],
+ "t10": [
+  {
+   "type": "definition",
+   "title": "Sequential circuit",
+   "text": "Outputs depend on present inputs and stored state; contains memory and feedback."
+  },
+  {
+   "type": "definition",
+   "title": "Latch vs flip-flop",
+   "text": "Latch: level-sensitive. Flip-flop: edge-triggered."
+  },
+  {
+   "type": "memorise",
+   "title": "SR latch",
+   "text": "00 hold, 01 reset, 10 set, 11 invalid."
+  },
+  {
+   "type": "formula",
+   "title": "Characteristic equations",
+   "text": "D: Q⁺ = D; JK: Q⁺ = JQ' + K'Q; T: Q⁺ = T ⊕ Q."
+  },
+  {
+   "type": "memorise",
+   "title": "Excitation (JK, T)",
+   "text": "0→0: J0 KX / T0; 0→1: J1 KX / T1; 1→0: JX K1 / T1; 1→1: JX K0 / T0."
+  },
+  {
+   "type": "concept",
+   "title": "JK from D + 4:1 MUX",
+   "text": "J, K select; inputs Q, 0, 1, Q'."
+  },
+  {
+   "type": "classification",
+   "title": "Shift registers",
+   "text": "SISO, SIPO, PISO, PIPO."
+  },
+  {
+   "type": "concept",
+   "title": "Ripple vs synchronous counter",
+   "text": "Ripple: each FF clocked by the previous output (slow, delays add). Synchronous: common clock."
+  }
+ ],
+ "t11": [
+  {
+   "type": "definition",
+   "title": "State machine",
+   "text": "Sequential circuit with a finite set of states; next state from present state + inputs."
+  },
+  {
+   "type": "classification",
+   "title": "Mealy vs Moore",
+   "text": "Mealy: output depends on state and input (x/y on arrows). Moore: output depends on state only (S/y in circles)."
+  },
+  {
+   "type": "concept",
+   "title": "Analysis steps",
+   "text": "Input equations → state equations → state table → state diagram."
+  },
+  {
+   "type": "concept",
+   "title": "Design steps",
+   "text": "State diagram → reduce → assign codes → state table → choose FF → input/output equations → logic diagram."
+  },
+  {
+   "type": "memorise",
+   "title": "Sequence detector (≥ three 1s)",
+   "text": "Dₐ = Ax + Bx, D_b = Ax + B'x, y = AB."
+  },
+  {
+   "type": "definition",
+   "title": "Equivalent states",
+   "text": "Same output and same/equivalent next state for every input – can be merged."
+  }
+ ],
+ "t12": [
+  {
+   "type": "definition",
+   "title": "Memory unit",
+   "text": "Storage cells plus circuits to transfer information in and out."
+  },
+  {
+   "type": "formula",
+   "title": "Capacity",
+   "text": "Words × bits per word; k address lines → 2ᵏ words."
+  },
+  {
+   "type": "memorise",
+   "title": "Control inputs",
+   "text": "Enable 0 → none; Enable 1, R/W 0 → write; Enable 1, R/W 1 → read."
+  },
+  {
+   "type": "definition",
+   "title": "RAM",
+   "text": "Access time is the same for every location."
+  },
+  {
+   "type": "classification",
+   "title": "SRAM vs DRAM",
+   "text": "SRAM uses latches (fast); DRAM uses capacitors and needs refresh (dense, cheap)."
+  },
+  {
+   "type": "concept",
+   "title": "Binary cell inputs",
+   "text": "Select enables the cell for reading or writing; Read/Write chooses the operation."
+  },
+  {
+   "type": "term",
+   "title": "Access / cycle time",
+   "text": "Access time: time to read a word. Cycle time: time to complete a write."
+  }
+ ],
+ "t13": [
+  {
+   "type": "definition",
+   "title": "Memory hierarchy",
+   "text": "Levels of storage from small/fast/expensive to large/slow/cheap. (Extra – not in uploads.)"
+  },
+  {
+   "type": "memorise",
+   "title": "Order",
+   "text": "Capacity ascending: register, cache, RAM, hard disk. Cost lowest first: hard disk, RAM, cache, register."
+  },
+  {
+   "type": "definition",
+   "title": "Locality of reference",
+   "text": "Programs reuse recent data (temporal) and nearby data (spatial)."
+  }
+ ],
+ "t14": [
+  {
+   "type": "definition",
+   "title": "Serial communication",
+   "text": "Sends one bit at a time on one line. (Extra – not in uploads.)"
+  },
+  {
+   "type": "classification",
+   "title": "Asynchronous vs synchronous",
+   "text": "Async: start/stop bits, no shared clock. Sync: shared or recovered clock."
+  },
+  {
+   "type": "classification",
+   "title": "Protocols",
+   "text": "UART/RS-232, SPI, I²C, USB."
+  }
+ ]
+}
