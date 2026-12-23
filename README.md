@@ -5,15 +5,15 @@ A static study website built from my IFT 211 (UNILAG, 2025/2026) course material
 - **Dashboard** – course overview, progress, recent topics and recent CBT results
 - **Course Outline** – the 14 official topics in their original order, plus a report on the uploaded materials (what was found, what was missing, duplicates)
 - **Notes** – detailed notes for every outline topic, split into sections, with search, bookmarks, previous/next navigation and "mark as studied"
-- **Textbook (Mano)** – a separate section for the PDF Dr. Fasina teaches from: M. Morris Mano & Michael D. Ciletti, *Digital Design*, 5th ed. Detailed notes for each outline topic, in the book's own order (every subsection, worked example and table), with book section and PDF page numbers. HDL/Verilog sections are left out. Each Notes page links to the matching Textbook pages and back.
+- **Textbook (Mano)** – a separate section for the PDF Dr. Fasina teaches from: M. Morris Mano & Michael D. Ciletti, _Digital Design_, 5th ed. Detailed notes for each outline topic, in the book's own order (every subsection, worked example and table), with book section and PDF page numbers. HDL/Verilog sections are left out. Each Notes page links to the matching Textbook pages and back.
 - **Past Questions** – 135 questions from 6 papers, organised by outline topic and section, with filters for topic, subtopic, paper/year, type and keyword
-- **Study Mode** – one question at a time; answers and explanations appear only after *Check answer* (MCQ) or *Show worked solution* (theory); previous/next/retry
+- **Study Mode** – one question at a time; answers and explanations appear only after _Check answer_ (MCQ) or _Show worked solution_ (theory); previous/next/retry
 - **CBT Mode** – timed exam: choose one topic, several topics, the whole course or a random 20; countdown timer, question navigator, flagging, auto-submit at zero, full results and review
 - **Important Points** – quick-revision definitions, formulas and exam tips per topic
 - **Bookmarks** and **Progress** – saved notes/questions, topics studied, study sessions, CBT history with a score chart
 - **Dark mode**, mobile layout, and offline use after the first visit
 
-> **About the answers:** no official answer keys or marking schemes were in the uploaded materials. Every answer is labelled *"Worked out independently – not from an official key"* or *"No verified answer"*. Where the scan was unreadable or an answer could not be determined, the site says so instead of guessing.
+> **About the answers:** no official answer keys or marking schemes were in the uploaded materials. Every answer is labelled _"Worked out independently – not from an official key"_ or _"No verified answer"_. Where the scan was unreadable or an answer could not be determined, the site says so instead of guessing.
 
 ## Technologies
 
@@ -63,7 +63,7 @@ Then open <http://localhost:8000>.
 ## Deploy to Netlify
 
 1. Unzip the download.
-2. Go to <https://app.netlify.com/drop> (or *Sites → Add new site → Deploy manually*).
+2. Go to <https://app.netlify.com/drop> (or _Sites → Add new site → Deploy manually_).
 3. Drag the **`ift211-study-platform`** folder onto the page.
 
 No build command, no publish settings and no environment variables are needed – the folder itself is the site.
@@ -78,17 +78,17 @@ Each topic in `data/course-outline.json` points to one Markdown file in `data/no
 
 The text in `{#…}` is the section's permanent id (used by bookmarks, progress and questions). Special boxes are written as quote blocks that start with a tag:
 
-| Tag | Shows as |
-|---|---|
-| `> [!def]` | Definition |
-| `> [!exam]` | Exam point |
-| `> [!example]` | Example |
-| `> [!note]` | Note |
-| `> [!source]` | Where this section's content came from |
-| `> [!extra]` | Extra explanation not found in the uploaded materials |
-| `> [!warning]` | Missing material |
+| Tag            | Shows as                                              |
+| -------------- | ----------------------------------------------------- |
+| `> [!def]`     | Definition                                            |
+| `> [!exam]`    | Exam point                                            |
+| `> [!example]` | Example                                               |
+| `> [!note]`    | Note                                                  |
+| `> [!source]`  | Where this section's content came from                |
+| `> [!extra]`   | Extra explanation not found in the uploaded materials |
+| `> [!warning]` | Missing material                                      |
 
-The **Textbook** section works the same way: each topic's `textbookFile` in `data/course-outline.json` points to a Markdown file in `data/textbook/`, and its headings use ids such as `{#m5-4}` (Mano section 5.4). Each textbook section starts with a `> [!source]` box giving the book section, book page and PDF page. Section ids must be unique across *both* folders, because bookmarks share one list.
+The **Textbook** section works the same way: each topic's `textbookFile` in `data/course-outline.json` points to a Markdown file in `data/textbook/`, and its headings use ids such as `{#m5-4}` (Mano section 5.4). Each textbook section starts with a `> [!source]` box giving the book section, book page and PDF page. Section ids must be unique across _both_ folders, because bookmarks share one list.
 
 Tables, lists, bold text, code blocks and images (`![caption](assets/images/notes/file.png)`) use normal Markdown.
 
@@ -114,7 +114,11 @@ Add an object to the `questions` array in `data/questions.json`. Example MCQ:
   "marks": null,
   "question": "The NAND gate output is 0 when the inputs are ____",
   "image": null,
-  "options": [ {"key": "a", "text": "00"}, {"key": "b", "text": "01"}, {"key": "c", "text": "11"} ],
+  "options": [
+    { "key": "a", "text": "00" },
+    { "key": "b", "text": "01" },
+    { "key": "c", "text": "11" }
+  ],
   "answer": "c",
   "answerStatus": "official",
   "explanation": "A NAND gate outputs 0 only when all inputs are 1.",
@@ -141,7 +145,7 @@ For any question, set:
 - `othersWrong` – optional: why the other options are wrong
 - `note` – optional warning (e.g. "scan unclear")
 
-If you get an official answer key later, change `answerStatus` to `"official"` and the site will show the green *Official answer key* label.
+If you get an official answer key later, change `answerStatus` to `"official"` and the site will show the green _Official answer key_ label.
 
 ## Offline use and updates
 
@@ -149,16 +153,17 @@ After the first visit the service worker (`sw.js`) caches the site so it opens w
 
 ## Your data
 
-Progress, bookmarks and exam history live only in your browser on that device (localStorage). Clearing browser data, or *Progress → Reset all my data*, removes them.
+Progress, bookmarks and exam history live only in your browser on that device (localStorage). Clearing browser data, or _Progress → Reset all my data_, removes them.
 
 ## Writing maths (LaTeX)
 
 Notes can contain LaTeX, rendered by KaTeX (bundled in `js/vendor/katex`, works offline):
 
-| Type | Write | Example |
-|---|---|---|
+| Type                        | Write                      | Example                 |
+| --------------------------- | -------------------------- | ----------------------- |
 | Display (own line, centred) | `\[ ... \]` or `$$ ... $$` | `\[ 0111_2 = 7_{10} \]` |
-| Inline (inside a sentence) | `\( ... \)` or `$ ... $` | `\(F = \overline{A}B\)` |
+| Inline (inside a sentence)  | `\( ... \)` or `$ ... $`   | `\(F = \overline{A}B\)` |
 
 A lone `$` sign (e.g. "special symbols such as $") stays as normal text, and anything inside `code` is never touched.
 After editing notes, bump `CACHE_VERSION` in `sw.js` so browsers fetch the new files.
+Last updated via GitHub and Vercel: 23 December 2026
